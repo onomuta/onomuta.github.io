@@ -522,12 +522,12 @@
       </div>
       <figure class="bridge">
         <div class="bridge-row">
-          <img class="frame" src="../assets/onomflow-input.jpg" width="438" height="926" loading="lazy" alt="ONOM FLOW の INPUT パネル。BPM、Gain、Input 1〜4、色、テキスト、画像">
+          <img class="frame" src="../assets/onomflow-input.jpg" width="438" height="950" loading="lazy" alt="ONOM FLOW の MCOMP パネル。BPM、Gain、Input 1〜4、色、テキスト、画像">
           <span class="bridge-arrow" aria-hidden="true">→</span>
           <img class="frame" src="../assets/mirage-onomflow-input.jpg" width="1150" height="1175" loading="lazy" alt="Mirage Composer の ONOM FLOW Input パッチ。BPM、Beat、Input 1〜4、Text、Image、Main Color、Sub Color の出力">
         </div>
-        <figcaption lang="ja">ONOM FLOW の INPUT パネル（左）から、Mirage Composer の ONOM FLOW Input パッチ（右）へ</figcaption>
-        <figcaption lang="en">From the INPUT panel in ONOM FLOW (left) to the ONOM FLOW Input patch in Mirage Composer (right)</figcaption>
+        <figcaption lang="ja">ONOM FLOW の MCOMP パネル（左）から、Mirage Composer の ONOM FLOW Input パッチ（右）へ</figcaption>
+        <figcaption lang="en">From the MCOMP panel in ONOM FLOW (left) to the ONOM FLOW Input patch in Mirage Composer (right)</figcaption>
       </figure>
     </div>
   </section>
@@ -670,6 +670,33 @@
     <div class="wrap">
       <h2 class="spec-title" lang="ja">更新履歴</h2>
       <h2 class="spec-title" lang="en">What's New</h2>
+      <div class="release">
+        <h3>1.2<time datetime="2026-11-29">2026-11-29</time></h3>
+        <ul lang="ja">
+          <li>PLAY パネルを追加しました。アクティブなレイヤーで再生中の素材を、好きな位置へ飛ばしたり（頭・25%・50%・75%）、速度を変えたり（0〜2倍、0.1・0.01刻み、0.5x・1x・2x、一時停止）できます。ボタンはすべて MIDI に割り当てられます。速度を変えても再生位置が飛ばなくなり、別の素材が入ると速度は 1x に戻ります。</li>
+          <li>カラーライズにグラデーションモードを追加しました。それぞれの色から少し色相をずらした色まで、斜めのグラデーションがゆっくり流れます。MIDI でも切り替えられます。</li>
+          <li>MEMO にタイムテーブルの表を追加しました。行ごとに時刻（時・分をプルダウンで）・DJ・VJ を入れられ、VJ は表ごとに登録した名前から選べます。</li>
+          <li>素材一覧のサムネイルの大きさを、スライダーで変えられるようになりました。</li>
+          <li>MIDI のフォルダ送りで、フォルダごとに「飛ばす」を設定できるようになりました。送った先のフォルダが見える位置まで一覧がスクロールし、素材一覧がはみ出しているときは先にスクロールする設定も選べます。</li>
+          <li>フォルダを並べ替えるとき、入る位置に線が出るようになりました。</li>
+          <li>共通の入力のパネルを「MCOMP」に改め、PLAY と切り替えて使うようにしました。Image 1・2 が空のときは、テストパターンを Mirage Composer の作品へ渡します。</li>
+          <li>素材一覧のスクロールを軽くしました。</li>
+          <li>L4 と L5 の間に線を引き、前半と後半を見分けやすくしました。</li>
+          <li>設定の MIDI が、ウィンドウの幅に収まるようにしました。</li>
+        </ul>
+        <ul lang="en">
+          <li>New PLAY panel: seek the clip playing on the active layer (start, 25%, 50%, 75%) and change its speed (0–2x in 0.1 and 0.01 steps, 0.5x/1x/2x, pause). Every button can be assigned to MIDI. Changing speed no longer jumps the position, and speed returns to 1x when a new clip loads.</li>
+          <li>Colorize gradient mode: each color drifts slowly into a slightly shifted hue in a diagonal gradient. It can also be toggled from MIDI.</li>
+          <li>MEMO timetables: enter a time (hour and minute from menus), DJ and VJ on each row, choosing VJs from names registered for that table.</li>
+          <li>Resize clip thumbnails with a slider.</li>
+          <li>MIDI folder stepping can skip chosen folders, scrolls the sidebar to the folder it steps to, and can optionally scroll an overflowing clip list before stepping.</li>
+          <li>Reordering folders shows a line where the folder will land.</li>
+          <li>The shared inputs panel is now called MCOMP and switches with PLAY. Empty Image 1 and Image 2 send a test pattern to Mirage Composer works.</li>
+          <li>Scrolling the clip list is much lighter.</li>
+          <li>A line between L4 and L5 makes the two halves easier to tell apart.</li>
+          <li>The MIDI settings now fit the window width.</li>
+        </ul>
+      </div>
       <div class="release">
         <h3>1.1<time datetime="2026-11-24">2026-11-24</time></h3>
         <ul lang="ja">
