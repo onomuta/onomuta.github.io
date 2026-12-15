@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja" data-lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIDI Palm サポート</title>
+<meta name="description" content="MIDI Palm の使い方、よくある質問、問い合わせ先。">
+<link rel="icon" href="../../assets/midipalm-icon.png">
+<link rel="stylesheet" href="../doc.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../../assets/midipalm-icon.png" alt="">MIDI Palm</a>
+    <div class="spacer"></div>
+    <a class="nav-apps" href="../../"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="5" height="5" rx="1.2"/><rect x="8" y="1" width="5" height="5" rx="1.2"/><rect x="1" y="8" width="5" height="5" rx="1.2"/><rect x="8" y="8" width="5" height="5" rx="1.2"/></svg><span lang="ja">アプリ一覧</span><span lang="en">All apps</span></a>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" data-set-lang="ja" aria-pressed="true">日本語</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="doc">
+
+<section lang="ja">
+  <h1>MIDI Palm サポート</h1>
+  <p class="updated">2026年12月16日 更新</p>
+
+  <p>MIDI Palm は、iPhone と iPad をシンプルな MIDI コントローラーにするアプリです。CC（コントロールチェンジ）をスライダーとボタンで送り、DAW やシンセを操作できます。</p>
+
+  <h2>動作環境</h2>
+  <ul>
+    <li>iOS 17 / iPadOS 17 以降の iPhone、iPad</li>
+    <li>画面の言語：日本語・英語（端末の言語に合わせます）</li>
+  </ul>
+
+  <h2>はじめかた</h2>
+  <ol>
+    <li><strong>つなぐ。</strong>最初の画面の「接続」を開き、「つなぎ方」から相手（Mac や MIDI 機器）を選ぶと、手順を順番に案内します。つながると「いまの状態」が緑になります。</li>
+    <li><strong>MIDI チャンネルを合わせる。</strong>受け取る側と同じチャンネル（1〜16）にします。操作画面の右上の「CH」からも切り替えられます。</li>
+    <li><strong>動かす。</strong>「CC 0–127」を開けば、すべての CC をすぐに操作できます。よく使う CC は「新しいビューを作成」で、自分専用の画面にまとめられます。</li>
+  </ol>
+
+  <h2>よくある質問</h2>
+  <h3>相手に届きません</h3>
+  <p>「接続」の「いまの状態」と「送信先」を確かめてください。送信先のスイッチがオフになっていると、その相手には送りません。受け取る側の MIDI チャンネルと、受け取る設定（DAW の MIDI 入力など）も確かめてください。「接続」の一番下にある「うまくつながらないとき」に、確認することをまとめています。</p>
+  <h3>Wi‑Fi でつながりません</h3>
+  <p>iPhone と Mac を同じ Wi‑Fi につないだうえで、Mac の「Audio MIDI 設定」の「ネットワーク」から接続してください。Wi‑Fi では、Mac から接続している間だけ届きます。初めて使うときに「ローカルネットワーク」の許可を求められたら、「許可」を選んでください。あとから変えるときは、iPhone の「設定」›「プライバシーとセキュリティ」›「ローカルネットワーク」で MIDI Palm をオンにします。</p>
+  <h3>Bluetooth の機器が見つかりません</h3>
+  <p>iPhone の Bluetooth がオンになっているか、機器がペアリングを待つ状態になっているかを確かめてください。MIDI Palm に Bluetooth の利用を許可していない場合は、「設定」› MIDI Palm で Bluetooth をオンにします。</p>
+  <h3>同じ iPhone の音源アプリで鳴らすには</h3>
+  <p>音源アプリの MIDI 入力で「MIDI Palm」を選んでください。MIDI Palm は、同じ端末のアプリから見える仮想 MIDI ポートを用意しています。</p>
+  <h3>DAW を動かすとスライダーも動くようにするには</h3>
+  <p>最初の画面の「受信を反映」をオンにします。届いた CC の値がスライダーとボタンに反映されます。</p>
+  <h3>部品の並べ替え・削除は</h3>
+  <p>ビューの「編集」を開き、右端の三本線をドラッグすると並べ替え、左の赤い丸で削除できます。行をタップすると、CC 番号や表示名、ボタンの動き方と送る値を変えられます。</p>
+
+  <h2>お問い合わせ</h2>
+  <p>不具合のご報告やご要望は、<a href="https://github.com/onomuta/onomuta.github.io/issues">github.com/onomuta/onomuta.github.io/issues</a> から Issue を作成するか、X の <a href="https://x.com/onom">@onom</a> までご連絡ください。お使いの端末、iOS のバージョン、つないでいる相手と、起きたときの手順を添えていただけると助かります。</p>
+  <p class="links"><a href="../privacy/">プライバシーポリシー</a> · <a href="../">MIDI Palm</a></p>
+</section>
+
+<section lang="en">
+  <h1>MIDI Palm Support</h1>
+  <p class="updated">Updated December 16, 2026</p>
+
+  <p>MIDI Palm turns your iPhone or iPad into a simple MIDI controller. Send CC (Control Change) messages with sliders and buttons to control your DAW or synths.</p>
+
+  <h2>Requirements</h2>
+  <ul>
+    <li>iPhone or iPad with iOS 17 / iPadOS 17 or later</li>
+    <li>Interface language: English and Japanese (follows your device's language)</li>
+  </ul>
+
+  <h2>Getting started</h2>
+  <ol>
+    <li><strong>Connect.</strong> Open Connections on the main screen and pick what you want to connect to under “How to Connect” for step-by-step instructions. Status turns green once you're connected.</li>
+    <li><strong>Match the MIDI channel.</strong> Use the same channel (1–16) as the receiving side. You can also switch it from “CH” at the top right of the control screens.</li>
+    <li><strong>Play.</strong> Open “CC 0–127” to control every CC right away. Use “Create New View” to gather the CCs you use most on your own screen.</li>
+  </ol>
+
+  <h2>Questions</h2>
+  <h3>Nothing arrives at the other end</h3>
+  <p>Check Status and Destinations in Connections. Destinations that are switched off don't receive anything. Also check the MIDI channel and input settings on the receiving side (for example, your DAW's MIDI input). “Troubleshooting” at the bottom of Connections lists what to check.</p>
+  <h3>Wi‑Fi doesn't connect</h3>
+  <p>Put your iPhone and Mac on the same Wi‑Fi, then connect from Network in Audio MIDI Setup on the Mac. Over Wi‑Fi, MIDI only arrives while the Mac is connected. If you're asked for Local Network access the first time, choose Allow. To change it later, turn on MIDI Palm in Settings › Privacy & Security › Local Network.</p>
+  <h3>My Bluetooth device doesn't show up</h3>
+  <p>Make sure Bluetooth is on and the device is ready to pair. If you didn't allow Bluetooth for MIDI Palm, turn it on in Settings › MIDI Palm.</p>
+  <h3>How do I play a music app on the same iPhone?</h3>
+  <p>Choose “MIDI Palm” as the MIDI input in that app. MIDI Palm provides a virtual MIDI port that other apps on the same device can see.</p>
+  <h3>How do I make the sliders follow my DAW?</h3>
+  <p>Turn on “Follow Incoming MIDI” on the main screen. Incoming CC values move the sliders and buttons.</p>
+  <h3>How do I reorder or delete controls?</h3>
+  <p>Open Edit for a view. Drag the handle on the right to reorder, and tap the red circle on the left to delete. Tap a row to change its CC number, name, button behavior and the values it sends.</p>
+
+  <h2>Contact</h2>
+  <p>To report a bug or make a request, please open an issue at <a href="https://github.com/onomuta/onomuta.github.io/issues">github.com/onomuta/onomuta.github.io/issues</a> or reach out on X at <a href="https://x.com/onom">@onom</a>. Your device, iOS version, what you're connecting to and the steps that led to the problem help a lot.</p>
+  <p class="links"><a href="../privacy/">Privacy Policy</a> · <a href="../">MIDI Palm</a></p>
+</section>
+
+</main>
+<script src="../doc.js"></script>
+</body>
+</html>
