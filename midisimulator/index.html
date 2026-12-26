@@ -74,14 +74,10 @@
   .shot img { border-radius: 14px; border: 1px solid var(--rule); box-shadow: 0 30px 80px rgba(0,0,0,0.6); }
 
   .show { padding: 120px 0 0; }
-  .tag { font: 700 12px/1 var(--mono); letter-spacing: 0.16em; color: var(--accent); }
   .show h2, .more h2 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.2; margin: 14px 0 14px; }
   .show p { color: var(--body); font-size: 17px; margin: 0; max-width: 34em; }
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
   .split.flip > :first-child { order: 2; }
-  .points { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 8px; }
-  .points li { color: var(--body); padding-left: 20px; position: relative; }
-  .points li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 8px; height: 2px; background: var(--accent); }
 
   .models { display: grid; gap: 10px; }
   .models div { padding: 16px 20px; border-radius: 12px; background: var(--panel); border: 1px solid var(--rule); }
@@ -99,13 +95,6 @@
   .log { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin-top: 14px; font: 13px/1.5 var(--mono); color: var(--body); }
   .log .k { color: var(--muted); }
   .show .demo-note { color: var(--muted); font-size: 12px; margin: 10px 2px 0; max-width: none; }
-
-  .flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 10px; align-items: center; margin-top: 36px; }
-  .flow div { padding: 18px; border-radius: 12px; background: var(--panel); border: 1px solid var(--rule); text-align: center; }
-  .flow b { display: block; font-size: 16px; }
-  .flow span { color: var(--muted); font-size: 13px; }
-  .flow i { color: var(--accent); font-style: normal; font-size: 22px; }
-  .flow a { color: inherit; }
 
   .more { padding: 120px 0 0; }
   .more h2 { font-size: clamp(22px, 3vw, 28px); margin: 0 0 24px; }
@@ -125,8 +114,6 @@
     .split { grid-template-columns: 1fr; gap: 32px; }
     .split.flip > :first-child { order: 0; }
     .show, .more { padding-top: 88px; }
-    .flow { grid-template-columns: 1fr; }
-    .flow i { transform: rotate(90deg); justify-self: center; }
   }
   @media (max-width: 640px) {
     .hero { padding-top: 40px; }
@@ -163,15 +150,15 @@
     <div class="wrap">
       <img class="icon" src="../assets/midisimulator-icon.png" alt="MIDISimulator のアイコン">
       <h1>MIDISimulator</h1>
-      <p class="lead" lang="ja">実機が無くても、MIDI Learn を進められる。<br>Launchpad と Launch Control XL MK2 を画面上で再現し、実機と同じ MIDI を、実機と同じ名前の仮想の機器から送る Mac のアプリ。</p>
-      <p class="lead" lang="en">MIDI Learn without the hardware.<br>A Mac app that recreates Launchpad and Launch Control XL MK2 on screen and sends the same MIDI as the real thing, from virtual devices with the same names.</p>
+      <p class="lead" lang="ja">実機が無くても、MIDI Learn を進められる。<br>Launchpad と Launch Control XL MK2 を画面上で再現する Mac アプリ。</p>
+      <p class="lead" lang="en">MIDI Learn without the hardware.<br>Launchpad and Launch Control XL MK2 on your Mac screen.</p>
       <div class="cta">
         <a class="btn primary" href="https://github.com/onomuta/MIDISimulator/releases/latest" lang="ja">無料でダウンロード</a>
         <a class="btn primary" href="https://github.com/onomuta/MIDISimulator/releases/latest" lang="en">Download free</a>
         <a class="btn" href="https://github.com/onomuta/MIDISimulator">GitHub</a>
       </div>
-      <p class="note" lang="ja">Apple の公証済みなので、警告なしに開けます。</p>
-      <p class="note" lang="en">Notarized by Apple, so it opens without a warning.</p>
+      <p class="note" lang="ja">Apple 公証済み</p>
+      <p class="note" lang="en">Notarized by Apple</p>
     </div>
     <figure class="shot wrap">
       <img src="../assets/midisimulator-window.jpg" width="2118" height="1114" alt="MIDISimulator のウィンドウ。左に Launchpad の 8×8 のパッド、右に Launch Control XL MK2 のノブ・フェーダー・ボタン">
@@ -181,21 +168,10 @@
   <section class="show">
     <div class="wrap split">
       <div>
-        <div class="tag">DEVICES</div>
         <h2 lang="ja">4つの機種を、<br>実機と同じ名前で</h2>
         <h2 lang="en">Four devices,<br>with their real names</h2>
-        <p lang="ja">起動すると、2台分の仮想の機器がすぐに現れます。IAC ドライバなどの設定は要りません。Launchpad は画面の上で機種を切り替えられます。</p>
-        <p lang="en">Launch it and two virtual devices appear right away — no IAC Driver setup. Switch the Launchpad model at the top of the window.</p>
-        <ul class="points" lang="ja">
-          <li>ボタン・パッドは押している間だけ押したまま</li>
-          <li>ノブとフェーダーは上下にドラッグ</li>
-          <li>ポート名は書き換えて、手元の実機に合わせられる</li>
-        </ul>
-        <ul class="points" lang="en">
-          <li>Buttons and pads stay down while you hold them</li>
-          <li>Drag knobs and faders up and down</li>
-          <li>Rename ports to match your own hardware</li>
-        </ul>
+        <p lang="ja">起動すると、仮想の機器が2台現れます。IAC ドライバの設定は不要です。</p>
+        <p lang="en">Launch it and two virtual devices appear. No IAC Driver setup.</p>
       </div>
       <div class="models">
         <div><b>Launchpad Mini MK3</b><code>Launchpad Mini MK3 LPMiniMK3 MIDI Out</code></div>
@@ -209,11 +185,10 @@
   <section class="show">
     <div class="wrap split flip">
       <div>
-        <div class="tag">LED</div>
         <h2 lang="ja">返ってきた LED も、<br>画面の色で分かる</h2>
         <h2 lang="en">See the LEDs your app<br>sends back</h2>
-        <p lang="ja">相手のアプリが返す LED の信号を受け取って、ボタンの色に映します。点灯・点滅・明滅も見分けられます。最後に送った信号と受け取った信号は、パネルの下に出ます。</p>
-        <p lang="en">LED messages from your app light up the buttons on screen — solid, flashing or pulsing. The last message sent and received is shown under each panel.</p>
+        <p lang="ja">点灯・点滅・明滅も見分けられます。</p>
+        <p lang="en">Solid, flashing or pulsing.</p>
       </div>
       <div class="demo">
         <div class="grid" id="grid" aria-label="Launchpad のパッド"></div>
@@ -221,28 +196,20 @@
           <span class="k" lang="ja">送信</span><span class="k" lang="en">Sent</span><span id="sent">—</span>
           <span class="k" lang="ja">受信（LED）</span><span class="k" lang="en">Received (LED)</span><span id="recv">—</span>
         </div>
-        <p class="demo-note" lang="ja">ページの上での再現です。パッドを押すと、送る信号と、相手のアプリが返す LED の例を表示します。</p>
-        <p class="demo-note" lang="en">A simulation in your browser. Press a pad to see the message sent and an example LED reply.</p>
+        <p class="demo-note" lang="ja">ページ上での再現です。パッドを押してみてください。</p>
+        <p class="demo-note" lang="en">A simulation in your browser. Press a pad.</p>
       </div>
     </div>
   </section>
 
   <section class="show">
     <div class="wrap">
-      <div class="tag">SWITCH TO HARDWARE</div>
       <h2 lang="ja">覚えさせた割り当てを、<br>実機へ引き継ぐ</h2>
       <h2 lang="en">Carry your mappings over<br>to the real device</h2>
-      <p lang="ja">仮想の機器は実機と同じポート名なので、機器の名前で割り当てを見分けるアプリなら、ここで覚えさせた割り当てを実機でも使えます。実機を使うときは、スイッチで仮想の機器を切っておきます。</p>
-      <p lang="en">The virtual devices use the same port names as the hardware, so apps that tell devices apart by name keep your mappings when you plug in the real thing. Switch the virtual device off when you use the hardware.</p>
-      <p class="note" lang="ja">Launch Control XL MK2 と Launchpad Pro（初代・MK3）は資料をもとに再現したもので、実機ではまだ確かめていません。本番で使う前に、実機で割り当てを確認してください。</p>
-      <p class="note" lang="en">Launch Control XL MK2 and Launchpad Pro (original and MK3) are recreated from documentation and haven't been checked against the hardware yet. Test your mappings on the real device before a show.</p>
-      <div class="flow">
-        <div><b>MIDISimulator</b><span lang="ja">家で割り当てを作る</span><span lang="en">Map at home</span></div>
-        <i aria-hidden="true">→</i>
-        <div><b><a href="../onomflow/">ONOM FLOW</a></b><span lang="ja">などの VJ アプリ・DAW</span><span lang="en">or any VJ app or DAW</span></div>
-        <i aria-hidden="true">→</i>
-        <div><b lang="ja">実機</b><b lang="en">Hardware</b><span lang="ja">現場で使う</span><span lang="en">Use it at the venue</span></div>
-      </div>
+      <p lang="ja">ポート名が実機と同じなので、機器を名前で見分けるアプリなら割り当てがそのまま使えます。実機を使うときは、仮想の機器を切ってください。</p>
+      <p lang="en">Port names match the hardware, so apps that tell devices apart by name keep your mappings. Switch the virtual device off when you use the real one.</p>
+      <p class="note" lang="ja">Launch Control XL MK2 と Launchpad Pro（初代・MK3）は資料をもとに再現したもので、実機では未確認です。本番前に実機で確認してください。</p>
+      <p class="note" lang="en">Launch Control XL MK2 and Launchpad Pro (original and MK3) are recreated from documentation and not yet checked against the hardware. Test on the real device before a show.</p>
     </div>
   </section>
 

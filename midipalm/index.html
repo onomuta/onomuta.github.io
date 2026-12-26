@@ -86,14 +86,10 @@
   }
 
   .show { padding: 120px 0 0; }
-  .tag { font: 700 12px/1 var(--mono); letter-spacing: 0.16em; color: var(--accent); }
   .show h2, .more h2 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.2; margin: 14px 0 14px; }
   .show p { color: var(--body); font-size: 17px; margin: 0; max-width: 34em; }
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
   .split.flip > :first-child { order: 2; }
-  .points { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 8px; }
-  .points li { color: var(--body); padding-left: 20px; position: relative; }
-  .points li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 8px; height: 2px; background: var(--accent); }
 
   .ways { display: grid; gap: 10px; margin-top: 24px; }
   .ways div {
@@ -147,8 +143,8 @@
       <div>
         <img class="icon" src="../assets/midipalm-icon.png" width="104" height="104" alt="MIDI Palm のアイコン">
         <h1>MIDI Palm</h1>
-        <p class="lead" lang="ja">手のひらサイズの MIDI コントローラー。<br>iPhone と iPad から、DAW やシンセに、CC やノートをスライダーとボタンで送れます。</p>
-        <p class="lead" lang="en">A MIDI controller that fits in your palm.<br>Send CCs and notes to your DAW or synths with sliders and buttons on iPhone and iPad.</p>
+        <p class="lead" lang="ja">手のひらサイズの MIDI コントローラー。<br>iPhone と iPad から、CC とノートを送れます。</p>
+        <p class="lead" lang="en">A MIDI controller that fits in your palm.<br>Send CCs and notes from iPhone and iPad.</p>
         <div class="cta">
           <a class="btn store" href="https://apps.apple.com/jp/app/midi-palm/id6847706461" lang="ja">App Store で入手（無料）</a>
           <a class="btn store" href="https://apps.apple.com/app/id6847706461" lang="en">Get it on the App Store (free)</a>
@@ -166,23 +162,10 @@
   <section class="show">
     <div class="wrap split">
       <div>
-        <div class="tag">CUSTOM VIEWS</div>
         <h2 lang="ja">使う CC だけを、<br>使う順に</h2>
         <h2 lang="en">Just the CCs you use,<br>in your order</h2>
-        <p lang="ja">シンセ用、ミキサー用など、目的ごとに自分専用の画面を作れます。CC をタップした順に並び、長押しすると範囲をまとめて選べます。</p>
-        <p lang="en">Build a screen for each job — one for your synth, one for mixing. CCs line up in the order you tap them, and a long press selects a whole range.</p>
-        <ul class="points" lang="ja">
-          <li>スライダー</li>
-          <li>モメンタリボタン（押している間だけオン）</li>
-          <li>トグルボタン（押すたびにオン / オフ）</li>
-          <li>ボタンが送る値も自由に設定</li>
-        </ul>
-        <ul class="points" lang="en">
-          <li>Sliders</li>
-          <li>Momentary buttons (on while pressed)</li>
-          <li>Toggle buttons (on / off with each tap)</li>
-          <li>Choose the values each button sends</li>
-        </ul>
+        <p lang="ja">スライダーとボタンが、タップした順に並びます。</p>
+        <p lang="en">Sliders and buttons line up in the order you tap.</p>
       </div>
       <div class="phone">
         <img src="../assets/midipalm-add-ja.jpg" width="660" height="1434" loading="lazy" lang="ja" alt="部品を追加する画面。CC が格子状に並び、6個を選んでいる">
@@ -194,23 +177,10 @@
   <section class="show">
     <div class="wrap split flip">
       <div>
-        <div class="tag">NOTES</div>
         <h2 lang="ja">ノートも、<br>ボタンひとつで</h2>
         <h2 lang="en">Notes, too,<br>one button each</h2>
-        <p lang="ja">カスタムビューにノートボタンを置けます。ドラム音源を叩いたり、映像やエフェクトのきっかけを送ったり。「Note 0–127」を開けば、全 128 ノートをすぐに送れます。</p>
-        <p lang="en">Put note buttons in your custom views to play drums or trigger visuals and effects. Open “Note 0–127” to send any of the 128 notes right away.</p>
-        <ul class="points" lang="ja">
-          <li>押している間だけ鳴らす（モメンタリ）／押すたびに鳴らす・止める（トグル）</li>
-          <li>強さ（ベロシティ）を 1〜127 で設定</li>
-          <li>オクターブごとに並んだ一覧から、まとめて追加</li>
-          <li>DAW や機器から届いたノートでボタンが光る</li>
-        </ul>
-        <ul class="points" lang="en">
-          <li>Momentary (plays while pressed) or toggle (each press starts or stops the note)</li>
-          <li>Set the velocity from 1 to 127</li>
-          <li>Add many at once from a list sorted by octave</li>
-          <li>Buttons light up for incoming notes from your DAW or devices</li>
-        </ul>
+        <p lang="ja">全128ノートに対応。ベロシティは1〜127。</p>
+        <p lang="en">All 128 notes, velocity 1 to 127.</p>
       </div>
       <div class="phone">
         <img src="../assets/midipalm-notes-ja.jpg" width="660" height="1434" loading="lazy" lang="ja" alt="ドラムのビュー。Kick や Snare などのノートボタンが並び、Kick と Closed Hat と FX Loop が点灯している">
@@ -222,21 +192,10 @@
   <section class="show">
     <div class="wrap split">
       <div>
-        <div class="tag">CC 0–127</div>
         <h2 lang="ja">128 個すべてに、<br>すぐ手が届く</h2>
         <h2 lang="en">All 128 CCs,<br>right at hand</h2>
-        <p lang="ja">CC 0〜127 を一覧で並べ、それぞれをスライダーとボタンで操作できます。MIDI Learn で割り当てるときにも便利です。</p>
-        <p lang="en">Every CC from 0 to 127 in one list, each with a slider and a button. Handy for MIDI Learn, too.</p>
-        <ul class="points" lang="ja">
-          <li>指を置いた位置から動かせるので、値が急に飛ばない</li>
-          <li>MIDI チャンネル（1〜16）は画面の右上からすぐに切り替え</li>
-          <li>DAW や機器から届いた CC をスライダーに反映</li>
-        </ul>
-        <ul class="points" lang="en">
-          <li>Sliders move from where your finger lands, so values never jump</li>
-          <li>Switch the MIDI channel (1–16) from the top of the screen</li>
-          <li>Incoming CCs from your DAW or devices move the sliders</li>
-        </ul>
+        <p lang="ja">届いた CC もスライダーに反映されます。</p>
+        <p lang="en">Incoming CCs move the sliders too.</p>
       </div>
       <div class="phone">
         <img src="../assets/midipalm-cclist.jpg" width="660" height="1434" loading="lazy" alt="CC 0–127 screen">
@@ -247,11 +206,10 @@
   <section class="show">
     <div class="wrap split flip">
       <div>
-        <div class="tag">CONNECT</div>
         <h2 lang="ja">ケーブルでも、<br>ワイヤレスでも</h2>
         <h2 lang="en">With a cable,<br>or without</h2>
-        <p lang="ja">つなぎ方ごとに、手順を順番に案内します。うまくつながらないときの確認項目も用意しています。</p>
-        <p lang="en">Step-by-step guides for each way to connect, plus a checklist for when something doesn't work.</p>
+        <p lang="ja">つなぐ手順は、アプリの中で案内します。</p>
+        <p lang="en">The app walks you through each one.</p>
         <div class="ways" lang="ja">
           <div><b>USB</b><span>Mac や USB MIDI 機器へ</span></div>
           <div><b>Bluetooth</b><span>Mac や Bluetooth MIDI 機器へ</span></div>

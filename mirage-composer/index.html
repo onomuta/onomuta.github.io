@@ -89,7 +89,6 @@
 
   /* showcase */
   .show { padding: 120px 0 0; }
-  .tag { font: 700 12px/1 var(--mono); letter-spacing: 0.16em; color: var(--accent); }
   .show h2, .more h2 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.2; margin: 14px 0 14px; }
   .show p { color: var(--body); font-size: 17px; margin: 0; max-width: 34em; }
   .split { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; }
@@ -138,9 +137,6 @@
   .patch-shot img { display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto; border-radius: 14px; border: 1px solid var(--rule); box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
   .patch-shot figcaption { color: var(--muted); font-size: 13px; text-align: center; margin-top: 12px; }
   #onomflow .onom { margin-top: 28px; }
-  .points { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 8px; }
-  .points li { color: var(--body); padding-left: 20px; position: relative; }
-  .points li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 8px; height: 2px; background: var(--accent); }
 
   /* more */
   .more { padding: 120px 0 0; }
@@ -214,8 +210,8 @@
       <div>
         <img class="icon" src="../assets/mirage-icon.png" alt="Mirage Composer のアイコン">
         <h1>Mirage Composer</h1>
-        <p class="lead" lang="ja">パッチをつなぐと、その場で映像が動く。<br>Mac・iPhone・iPad のための、ノードベースの映像づくり。</p>
-        <p class="lead" lang="en">Wire up patches and the picture moves, right away.<br>Node-based visuals for Mac, iPhone and iPad.</p>
+        <p class="lead" lang="ja">パッチをつなぐと、その場で映像が動く。<br>Mac・iPhone・iPad のノードベース映像アプリ。</p>
+        <p class="lead" lang="en">Wire up patches and the picture moves.<br>Node-based visuals for Mac, iPhone and iPad.</p>
         <div class="cta">
           <a class="btn primary" href="https://apps.apple.com/jp/app/mirage-composer/id6820437589" lang="ja">App Store で無料入手</a>
           <a class="btn primary" href="https://apps.apple.com/app/mirage-composer/id6820437589" lang="en">Get it free on the App Store</a>
@@ -280,23 +276,10 @@
   <section class="show" id="nodes">
     <div class="wrap split">
       <div>
-        <div class="tag">NODES</div>
         <h2 lang="ja">コードを書かずに、<br>つないで作る</h2>
         <h2 lang="en">No code.<br>Just connect.</h2>
-        <p lang="ja">図形、値、画像、音。パッチを置いて線でつなげば、それがそのまま映像になります。</p>
-        <p lang="en">Shapes, values, images, sound. Drop in patches, draw a wire, and that's your picture.</p>
-        <ul class="points" lang="ja">
-          <li>出力から入力へドラッグしてつなぐ</li>
-          <li>つないだ瞬間、ビューアに反映</li>
-          <li>ポートに触れると、今の値が見える</li>
-          <li>⌘G でマクロにまとめて、何度でも使う</li>
-        </ul>
-        <ul class="points" lang="en">
-          <li>Drag from an output to an input</li>
-          <li>The viewer updates the moment you connect</li>
-          <li>Hover a port to see its current value</li>
-          <li>Group with ⌘G and reuse as a macro</li>
-        </ul>
+        <p lang="ja">図形、値、画像、音のパッチを、線でつなぎます。</p>
+        <p lang="en">Connect patches for shapes, values, images and sound.</p>
       </div>
       <div class="lib" aria-label="パッチの例"><div class="lib-col"><div class="lib-head" style="--c:#a58bff">RENDER</div><span style="--c:#a58bff">Sprite</span><span style="--c:#a58bff">Billboard</span><span style="--c:#a58bff">Cube</span><span style="--c:#a58bff">Sphere</span><span style="--c:#a58bff">Text Image</span><span style="--c:#a58bff">Particle System</span></div><div class="lib-col"><div class="lib-head" style="--c:#5ac8fa">VALUE</div><span style="--c:#5ac8fa">LFO</span><span style="--c:#5ac8fa">Interpolation</span><span style="--c:#5ac8fa">Random</span><span style="--c:#5ac8fa">Math Expression</span><span style="--c:#5ac8fa">Smooth</span><span style="--c:#5ac8fa">Map Range</span></div><div class="lib-col"><div class="lib-head" style="--c:#ff9f0a">IMAGE</div><span style="--c:#ff9f0a">Image Importer</span><span style="--c:#ff9f0a">Render In Image</span><span style="--c:#ff9f0a">Image Crop</span><span style="--c:#ff9f0a">Tile</span><span style="--c:#ff9f0a">Outline</span></div><div class="lib-col"><div class="lib-head" style="--c:#ff375f">AUDIO</div><span style="--c:#ff375f">Audio Input</span><span style="--c:#ff375f">Audio Spectrum</span></div><div class="lib-col"><div class="lib-head" style="--c:#30d158">STRUCTURE</div><span style="--c:#30d158">Macro</span><span style="--c:#30d158">Iterator</span><span style="--c:#30d158">3D Transformation</span><span style="--c:#30d158">Structure Maker</span><span style="--c:#30d158">Queue</span><span style="--c:#30d158">Multiplexer</span></div></div>
     </div>
@@ -305,11 +288,10 @@
   <section class="show">
     <div class="wrap split">
       <div>
-        <div class="tag">TIME · EXPORT</div>
         <h2 lang="ja">止めても戻しても、<br>同じ時刻は同じ絵</h2>
         <h2 lang="en">Pause it, rewind it —<br>same moment, same frame</h2>
-        <p lang="ja">パーティクルまで時間の関数で動くので、巻き戻しもスクラブも自在。書き出しもコマ落ちしません。</p>
-        <p lang="en">Even particles are a function of time, so you can rewind and scrub freely — and exports never drop a frame.</p>
+        <p lang="ja">巻き戻しもスクラブも自在。書き出しもコマ落ちしません。</p>
+        <p lang="en">Rewind and scrub freely. Exports never drop a frame.</p>
       </div>
       <div class="codecs">
         <div><b>ProRes 4444</b><span lang="ja">アルファ付き</span><span lang="en">with alpha</span></div>
@@ -326,30 +308,29 @@
       <h2 lang="en">And also</h2>
       <ul lang="ja">
         <li><strong>図形・文字・3D・パーティクル</strong>Sprite、Cube、Sphere、Text Image、Particle System など。</li>
-        <li><strong>繰り返しとフィードバック</strong>Iterator で何個も並べ、Render In Image で前のフレームを重ねる。</li>
+        <li><strong>繰り返しとフィードバック</strong>Iterator と Render In Image。</li>
         <li><strong>音に反応</strong>マイクの低音・中音・高音で動かす。録音も送信もしない。</li>
         <li><strong>大きな画面へ</strong>iPhone・iPad は外部ディスプレイや AirPlay へ。Mac はフルスクリーン。</li>
         <li><strong>どの端末でも同じ作品</strong>.mcomp を AirDrop や iCloud Drive で行き来。</li>
-        <li><strong>AI と作る</strong>Mirage MCP で、Claude などの AI が作品を組み立てる。</li>
+        <li><strong>AI と作る</strong>Mirage MCP で、Claude などから。</li>
       </ul>
       <ul lang="en">
         <li><strong>Shapes, text, 3D, particles</strong>Sprite, Cube, Sphere, Text Image, Particle System and more.</li>
-        <li><strong>Iteration and feedback</strong>Repeat with Iterator, and layer in the last frame with Render In Image.</li>
+        <li><strong>Iteration and feedback</strong>Iterator and Render In Image.</li>
         <li><strong>Sound reactive</strong>Drive it with bass, mid and treble. Nothing is recorded or sent.</li>
         <li><strong>On the big screen</strong>External displays and AirPlay on iPhone and iPad; full screen on Mac.</li>
         <li><strong>Same file everywhere</strong>Move .mcomp files over AirDrop or iCloud Drive.</li>
-        <li><strong>Build with AI</strong>Mirage MCP lets AI assistants like Claude build compositions.</li>
+        <li><strong>Build with AI</strong>With Claude and others, through Mirage MCP.</li>
       </ul>
     </div>
   </section>
 
   <section class="show">
     <div class="wrap">
-      <div class="tag">METAL SHADER</div>
-      <h2 lang="ja">もっと踏み込むなら、<br>シェーダーも</h2>
-      <h2 lang="en">Want to go further?<br>Write a shader.</h2>
-      <p lang="ja">コードを書きたいときは Metal Shader パッチに <code>mainImage</code> を。その場でコンパイルして、ほかのパッチとつなげます。</p>
-      <p lang="en">When you want code, write <code>mainImage</code> in a Metal Shader patch. It compiles as you type and wires into everything else.</p>
+      <h2 lang="ja">シェーダーも<br>書ける</h2>
+      <h2 lang="en">Write shaders,<br>if you like</h2>
+      <p lang="ja">Metal Shader パッチに <code>mainImage</code> を書くと、その場でコンパイルします。</p>
+      <p lang="en">Write <code>mainImage</code> in a Metal Shader patch and it compiles as you type.</p>
       <div class="shader">
 <pre class="code"><span class="t">float4</span> <span class="n">mainImage</span>(<span class="t">float2</span> uv, <span class="k">constant</span> <span class="t">Uniforms</span>&amp; u,
                  <span class="t">texture2d</span>&lt;<span class="t">float</span>&gt; image, <span class="t">sampler</span> s) {
@@ -371,11 +352,10 @@
   <section class="show" id="onomflow">
     <div class="wrap split">
       <div>
-        <div class="tag">ONOM FLOW</div>
         <h2 lang="ja">作品を、そのまま VJ に</h2>
         <h2 lang="en">From composition to VJ set</h2>
-        <p lang="ja">作品は VJ アプリ ONOM FLOW のジェネ素材になります。<strong>ONOM FLOW Input</strong> パッチを1つ置けば、BPM・拍・色・文字・画像をまとめて受け取れます。</p>
-        <p lang="en">Compositions play as generative clips in ONOM FLOW. Add a single <strong>ONOM FLOW Input</strong> patch to receive BPM, beat, colors, text and images.</p>
+        <p lang="ja"><strong>ONOM FLOW Input</strong> パッチで、BPM・拍・色・文字・画像を受け取れます。</p>
+        <p lang="en">The <strong>ONOM FLOW Input</strong> patch receives BPM, beat, colors, text and images.</p>
         <div class="onom">
           <img src="../assets/onomflow-icon.png" alt="ONOM FLOW のアイコン">
           <div>
@@ -389,8 +369,8 @@
       </div>
       <figure class="patch-shot">
         <img src="../assets/mirage-onomflow-input.jpg" width="1150" height="1175" loading="lazy" alt="ONOM FLOW Input パッチ。BPM、Beat、Beat 2、Beat 4、Gain、Input 1〜4、Text 1〜2、Image 1〜2、Main Color、Sub Color の出力">
-        <figcaption lang="ja">ONOM FLOW Input パッチ。出力をほかのパッチへつなぐだけ</figcaption>
-        <figcaption lang="en">The ONOM FLOW Input patch — just wire its outputs into other patches</figcaption>
+        <figcaption lang="ja">ONOM FLOW Input パッチ</figcaption>
+        <figcaption lang="en">The ONOM FLOW Input patch</figcaption>
       </figure>
     </div>
   </section>

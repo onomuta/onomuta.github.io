@@ -104,14 +104,10 @@
 
   /* sections */
   .show { padding: 120px 0 0; }
-  .tag { font: 700 12px/1 var(--mono); letter-spacing: 0.16em; color: var(--accent); }
   .show h2, .more h2 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.2; margin: 14px 0 14px; }
   .show p { color: var(--body); font-size: 17px; margin: 0; max-width: 34em; }
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
   .split.flip > :first-child { order: 2; }
-  .points { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 8px; }
-  .points li { color: var(--body); padding-left: 20px; position: relative; }
-  .points li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 8px; height: 2px; background: var(--accent); }
 
   .send { display: grid; gap: 10px; }
   .send div {
@@ -123,13 +119,6 @@
   .send span { color: var(--muted); font-size: 14px; }
 
   .panel-shot { max-width: 340px; justify-self: center; border-radius: 16px; }
-
-  .flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 10px; align-items: center; margin-top: 36px; }
-  .flow div { padding: 18px; border-radius: 12px; background: var(--panel); border: 1px solid var(--rule); text-align: center; }
-  .flow b { display: block; font-size: 16px; }
-  .flow span { color: var(--muted); font-size: 13px; }
-  .flow i { color: var(--accent); font-style: normal; font-size: 22px; }
-  .flow a { color: inherit; }
   .show .flow-note { color: var(--muted); font-size: 14px; margin-top: 16px; max-width: none; }
 
   .more { padding: 120px 0 0; }
@@ -150,8 +139,6 @@
     .hero-grid, .split { grid-template-columns: 1fr; gap: 32px; }
     .split.flip > :first-child { order: 0; }
     .show, .more { padding-top: 88px; }
-    .flow { grid-template-columns: 1fr; }
-    .flow i { transform: rotate(90deg); justify-self: center; }
   }
   @media (max-width: 640px) {
     .hero { padding-top: 40px; }
@@ -191,15 +178,15 @@
       <div>
         <img class="icon" src="../assets/miditouchpad-icon.png" alt="MIDITouchPad のアイコン">
         <h1>MIDITouchPad</h1>
-        <p class="lead" lang="ja">トラックパッドが、MIDI コントローラーになる。<br>触れた位置を MIDI CC で送る、Mac のメニューバーのアプリ。</p>
-        <p class="lead" lang="en">Turn your trackpad into a MIDI controller.<br>A Mac menu bar app that sends where you touch as MIDI CC.</p>
+        <p class="lead" lang="ja">トラックパッドを、MIDI コントローラーに。<br>Mac のメニューバーアプリ。</p>
+        <p class="lead" lang="en">Your trackpad as a MIDI controller.<br>A menu bar app for Mac.</p>
         <div class="cta">
           <a class="btn primary" href="https://github.com/onomuta/MIDITouchPad/releases/latest" lang="ja">無料でダウンロード</a>
           <a class="btn primary" href="https://github.com/onomuta/MIDITouchPad/releases/latest" lang="en">Download free</a>
           <a class="btn" href="https://github.com/onomuta/MIDITouchPad">GitHub</a>
         </div>
-        <p class="note" lang="ja">Apple の公証済みなので、警告なしに開けます。</p>
-        <p class="note" lang="en">Notarized by Apple, so it opens without a warning.</p>
+        <p class="note" lang="ja">Apple 公証済み</p>
+        <p class="note" lang="en">Notarized by Apple</p>
       </div>
 
       <div class="demo">
@@ -214,8 +201,8 @@
           <div class="meter touch"><div class="lbl">TOUCH · <span id="tcc">CC 64</span></div><div class="val" id="vt">0</div><div class="bar"><i id="bt"></i></div></div>
         </div>
         <div class="keys" id="keys" aria-label="数字キー"></div>
-        <p class="demo-note" lang="ja">ページの上での再現です。実際のアプリは、トラックパッドに触れた位置をこの値で送ります。</p>
-        <p class="demo-note" lang="en">A simulation in your browser. The app sends these values from your actual trackpad.</p>
+        <p class="demo-note" lang="ja">ページ上での再現です。</p>
+        <p class="demo-note" lang="en">A simulation in your browser.</p>
       </div>
     </div>
   </section>
@@ -223,21 +210,10 @@
   <section class="show">
     <div class="wrap split">
       <div>
-        <div class="tag">SEND</div>
         <h2 lang="ja">触れた位置と、<br>触れているかどうか</h2>
         <h2 lang="en">Where you touch,<br>and whether you're touching</h2>
-        <p lang="ja">X・Y の位置と、指が触れているかどうかを、それぞれ CC で送ります。チャンネルや CC 番号はメニューから変えられます。</p>
-        <p lang="en">X, Y and touch each go out as a CC. Change the channel and CC numbers from the menu.</p>
-        <ul class="points" lang="ja">
-          <li>Y の上下反転</li>
-          <li>14bit の細かい解像度（LSB = CC+32）</li>
-          <li>指を離しても最後の値を保持</li>
-        </ul>
-        <ul class="points" lang="en">
-          <li>Invert Y</li>
-          <li>Fine 14-bit resolution (LSB = CC+32)</li>
-          <li>Hold the last value when you lift your finger</li>
-        </ul>
+        <p lang="ja">チャンネルと CC 番号は変えられます。14bit にも対応。</p>
+        <p lang="en">Change the channel and CC numbers. 14-bit works too.</p>
       </div>
       <div class="send">
         <div><b lang="ja">X 座標</b><b lang="en">X</b><code>CC 1</code><span lang="ja">左 0 → 右 127</span><span lang="en">left 0 → right 127</span></div>
@@ -250,23 +226,12 @@
   <section class="show">
     <div class="wrap split flip">
       <div>
-        <div class="tag">MENU BAR</div>
         <h2 lang="ja">設定いらずで、<br>すぐ届く</h2>
         <h2 lang="en">No setup.<br>It just shows up.</h2>
-        <p lang="ja">起動するとメニューバーに常駐して、すぐに送り始めます。自前の仮想 MIDI ポート「MIDITouchPad」から送るので、IAC ドライバの設定は要りません。DAW や VJ ソフトの MIDI 入力に、そのまま出てきます。</p>
-        <p lang="en">Launch it and it sits in the menu bar, sending right away from its own virtual MIDI port, “MIDITouchPad”. No IAC Driver setup — it appears as a MIDI input in your DAW or VJ software.</p>
-        <ul class="points" lang="ja">
-          <li>数字キー 1〜0 で、タッチの CC を 64〜73 に切り替え</li>
-          <li>指が触れたまま切り替えても、押しっぱなしの CC は残らない</li>
-          <li>トラックパッドはそのままカーソル操作にも使える</li>
-        </ul>
-        <p class="note" lang="ja">ほかのアプリを操作しているときも数字キーで切り替えるには、システム設定の「プライバシーとセキュリティ」→「入力監視」で MIDITouchPad を許可します。</p>
-        <ul class="points" lang="en">
-          <li>Number keys 1–0 switch the touch CC between 64 and 73</li>
-          <li>Switching mid-touch never leaves a CC stuck on</li>
-          <li>Your trackpad keeps moving the cursor as usual</li>
-        </ul>
-        <p class="note" lang="en">To switch with the number keys while another app is in front, allow MIDITouchPad in System Settings → Privacy &amp; Security → Input Monitoring.</p>
+        <p lang="ja">仮想 MIDI ポート「MIDITouchPad」から送ります。IAC ドライバの設定は不要です。</p>
+        <p lang="en">Sends from its own virtual MIDI port, “MIDITouchPad”. No IAC Driver setup.</p>
+        <p class="note" lang="ja">数字キー 1〜0 で、タッチの CC を 64〜73 に切り替え。ほかのアプリの操作中にも使うには、システム設定の「プライバシーとセキュリティ」→「入力監視」で許可します。</p>
+        <p class="note" lang="en">Number keys 1–0 switch the touch CC between 64 and 73. To use them while another app is in front, allow MIDITouchPad in System Settings → Privacy &amp; Security → Input Monitoring.</p>
       </div>
       <img class="panel-shot" src="../assets/miditouchpad-panel.png" width="692" height="1350" loading="lazy" alt="MIDITouchPad のメニューバーのパネル。触れた位置、X・Y・Touch の値、チャンネルと CC の設定">
     </div>
@@ -274,20 +239,10 @@
 
   <section class="show" id="use">
     <div class="wrap">
-      <div class="tag">WORKS WITH</div>
       <h2 lang="ja">指でなぞって、<br>音も映像も動かす</h2>
       <h2 lang="en">Draw with a finger,<br>move sound and visuals</h2>
-      <p lang="ja">MIDI を受け取れるアプリなら、何にでも使えます。DAW のフィルター、ソフトシンセのつまみ、VJ ソフトのエフェクトなどに、MIDI Learn で割り当てるだけです。</p>
-      <p lang="en">It works with any app that takes MIDI. Map it with MIDI Learn to a filter in your DAW, a knob on a soft synth, or an effect in your VJ software.</p>
-      <div class="flow">
-        <div><b lang="ja">トラックパッド</b><b lang="en">Trackpad</b><span lang="ja">触れる・なぞる</span><span lang="en">Touch and drag</span></div>
-        <i aria-hidden="true">→</i>
-        <div><b>MIDITouchPad</b><span lang="ja">位置と触れているかを MIDI に</span><span lang="en">Turns position and touch into MIDI</span></div>
-        <i aria-hidden="true">→</i>
-        <div><b lang="ja">いつものアプリ</b><b lang="en">Your app</b><span lang="ja">DAW・シンセ・VJ ソフト</span><span lang="en">DAW, synth or VJ software</span></div>
-      </div>
-      <p class="flow-note" lang="ja">VJ アプリ <a href="../onomflow/">ONOM FLOW</a> でも、エフェクトのパラメータやオン・オフに割り当てられます。</p>
-      <p class="flow-note" lang="en">In the VJ app <a href="../onomflow/">ONOM FLOW</a>, you can map it to effect parameters and toggles too.</p>
+      <p lang="ja">MIDI Learn で、DAW、シンセ、<a href="../onomflow/">ONOM FLOW</a> などに割り当てます。</p>
+      <p lang="en">Map it with MIDI Learn in your DAW, synth or <a href="../onomflow/">ONOM FLOW</a>.</p>
     </div>
   </section>
 

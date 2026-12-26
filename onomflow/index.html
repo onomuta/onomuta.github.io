@@ -216,9 +216,6 @@
   .ph.free .ph-sq i { border-color: var(--accent); color: var(--accent); }
   .ph-sq svg { width: 12px; height: 14px; color: var(--muted); flex: none; margin-left: 2px; }
   @media (max-width: 520px) { .plans-hero { grid-template-columns: 1fr; } }
-  .points { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 8px; }
-  .points li { color: var(--body); padding-left: 20px; position: relative; }
-  .points li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 8px; height: 2px; background: var(--accent); }
 
   /* more */
   .more { padding: 120px 0 0; }
@@ -321,8 +318,8 @@
     <div class="wrap">
       <div class="eyebrow">VJ app for Mac</div>
       <h1 class="logo-h1"><span class="sr">ONOM FLOW</span><svg class="logo" viewBox="0 0 59 6" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M6 6H0V0H6V6ZM13 6H11V2H9V6H7V0H13V6ZM20 6H14V0H20V6ZM29 6H27V2H26V6H24V2H23V6H21V0H29V6ZM36 2H32V3H36V5H32V6H30V0H36V2ZM39 4H43V6H37V0H39V4ZM50 6H44V0H50V6ZM53 4H54V0H56V4H57V0H59V6H51V0H53V4ZM2 4H4V2H2V4ZM16 4H18V2H16V4ZM46 4H48V2H46V4Z"/></svg></h1>
-      <p class="lead" lang="ja">シンプルで、実用的。<br>現場で培ったノウハウを詰め込んだ、Mac専用のVJアプリ。</p>
-      <p class="lead" lang="en">Simple and practical.<br>A VJ app for Mac, packed with know-how from real gigs.</p>
+      <p class="lead" lang="ja">シンプルで、実用的。<br>Mac専用のVJアプリ。</p>
+      <p class="lead" lang="en">Simple and practical.<br>A VJ app for Mac.</p>
       <div class="cta">
         <a class="btn primary" href="https://apps.apple.com/jp/app/onom-flow/id6824899360" lang="ja">Mac App Store で入手</a>
         <a class="btn primary" href="https://apps.apple.com/app/onom-flow/id6824899360" lang="en">Get it on the Mac App Store</a>
@@ -345,34 +342,20 @@
 
   <section class="show" id="concept">
     <div class="wrap">
-      <div class="tag">CONCEPT</div>
       <h2 lang="ja">多機能より、<br>迷わず触れること</h2>
       <h2 lang="en">Less to learn.<br>Nothing to hunt for.</h2>
-      <p lang="ja">自分の VJ スタイルに合わせて、機能を選び抜いたシンプルな VJ ツールです。多機能さよりも「迷わず触れること」を大切にしながら、カラーライズ、レイヤーキュー、ストック、ノブエフェクトなど、現場で効く実用的な機能をそろえました。</p>
-      <p lang="en">A simple VJ tool whose features were chosen to fit one VJ's way of playing. It puts being able to reach for things without thinking ahead of having every feature, and brings practical tools that work on the night: colorize, the Layer Queue, the stock and knob effects.</p>
+      <p lang="ja">自分の VJ スタイルに合わせて、機能を選び抜きました。</p>
+      <p lang="en">Features picked to suit my own VJ style.</p>
     </div>
   </section>
 
   <section class="show" id="queue">
     <div class="wrap split">
       <div>
-        <div class="tag">LAYER QUEUE</div>
         <h2 lang="ja">次の映像を、<br>先に仕込んでおける</h2>
         <h2 lang="en">Line up the next clip<br>before you need it</h2>
-        <p lang="ja">出ているレイヤーに素材を選んでも、すぐには切り替わりません。その素材はレイヤーキューで待ち、alpha（不透明度）が0になった瞬間に差し替わります。一瞬の判断が求められる現場でも、次の映像を落ち着いて用意できます。</p>
-        <p lang="en">Pick a clip for a layer that's showing and it won't cut in. It waits in the Layer Queue and swaps in the moment the layer's alpha (opacity) reaches zero, so you can get the next clip ready calmly, even when the room needs a split-second call.</p>
-        <ul class="points" lang="ja">
-          <li>送出中の映像がいきなり切り替わる、操作ミスを防ぐ</li>
-          <li>待っている素材はプレビューの右下に小さく出て、「今」と「次」を一度に見られる</li>
-          <li>待っている間に選び直せば入れ替わり、右クリックで取り消しも</li>
-          <li>レイヤーごとに、別々に待てる</li>
-        </ul>
-        <ul class="points" lang="en">
-          <li>No more accidental cuts on the clip that's on air</li>
-          <li>The waiting clip shows small in the corner of the preview, so you see “now” and “next” at once</li>
-          <li>Pick again to replace it, or right-click to cancel</li>
-          <li>Each layer queues on its own</li>
-        </ul>
+        <p lang="ja">alpha が0になった瞬間に、次の素材へ差し替わります。</p>
+        <p lang="en">The next clip swaps in the moment alpha hits zero.</p>
         <p class="small-note" lang="ja">レイヤーキューは、設定の「プレビュー」で「素材を選んだらすぐレイヤーに入れる」を切ると使えます。</p>
         <p class="small-note" lang="en">To use the Layer Queue, turn off “load clips into the layer right away” in the Preview tab of Settings.</p>
       </div>
@@ -395,21 +378,10 @@
   <section class="show" id="colorize">
     <div class="wrap split flip">
       <div>
-        <div class="tag">COLORIZE</div>
         <h2 lang="ja">明暗はそのまま、<br>色だけを置き換える</h2>
         <h2 lang="en">Keep the light and shade.<br>Swap the color.</h2>
-        <p lang="ja">映像の明暗を保ったまま、単色に置き換えます。多くの VJ が自前で用意している定番の処理を、はじめから使える形で入れました。メインとサブの2色をレイヤーごとに割り当て、メインの色を変えれば、割り当てた全レイヤーが一斉に変わります。</p>
-        <p lang="en">Turn any clip into a single color while keeping its light and shade — the staple effect many VJs build for themselves, ready from the start. Assign a main or sub color to each layer, then change the main color and every layer using it follows at once.</p>
-        <ul class="points" lang="ja">
-          <li>色は7色＋白。Launchpad などのボタンから素早く選べる</li>
-          <li>統一感を保ったまま、展開に合わせて色を組み替えられる</li>
-          <li>色の切り替えは即座に（フェードなし）</li>
-        </ul>
-        <ul class="points" lang="en">
-          <li>Seven colors plus white, quick to pick from a Launchpad or any pad</li>
-          <li>Rework the palette to match the moment, while everything stays cohesive</li>
-          <li>Color changes are instant — no fade</li>
-        </ul>
+        <p lang="ja">7色＋白。メインの色を変えると、割り当てたレイヤーが一斉に変わります。</p>
+        <p lang="en">Seven colors plus white. Change the main color and every layer assigned to it follows.</p>
       </div>
       <div class="cz" id="cz">
         <div class="cz-tiles">
@@ -428,23 +400,10 @@
   <section class="show" id="knob">
     <div class="wrap split">
       <div>
-        <div class="tag">KNOB EFFECTS</div>
         <h2 lang="ja">ノブ1つで、<br>エフェクトを選ぶ</h2>
         <h2 lang="en">One knob,<br>many effects</h2>
-        <p lang="ja">DJ ミキサーのエフェクト選択ノブのように、ノブの位置でかかるエフェクトが切り替わります。かけたいエフェクトが増えても、ボタンを増やさずに済みます。</p>
-        <p lang="en">Like the FX selector on a DJ mixer, the knob's position decides which effect is on. Add more effects without adding more buttons.</p>
-        <ul class="points" lang="ja">
-          <li>ノブを合わせた時点で、そのエフェクトがかかる</li>
-          <li>一番左はエフェクトなし</li>
-          <li>1つのノブに7つまで並べられ、レイヤーごとにノブを2つ使える</li>
-          <li>内蔵の16本に加えて、ISF で増やせる</li>
-        </ul>
-        <ul class="points" lang="en">
-          <li>The effect kicks in as soon as the knob lands on it</li>
-          <li>All the way left is no effect</li>
-          <li>Up to seven effects per knob, with two knobs per layer</li>
-          <li>Sixteen built-in effects, and more with ISF</li>
-        </ul>
+        <p lang="ja">1つのノブに7つまで。ISF で増やせます。</p>
+        <p lang="en">Up to seven effects per knob. Add more with ISF.</p>
       </div>
       <div class="kn" id="kn">
         <div class="kn-top">
@@ -464,21 +423,10 @@
 
   <section class="show" id="stock">
     <div class="wrap">
-      <div class="tag">STOCK</div>
       <h2 lang="ja">もうすぐ使う素材を、<br>見える場所に</h2>
       <h2 lang="en">Keep what's coming up<br>where you can see it</h2>
-      <p lang="ja">今はレイヤーに入れないけれど、もうすぐ使いそうな素材を、いつも見える位置に置いておけます。クリックひとつで、選んでいるレイヤーへ送れます。</p>
-      <p lang="en">Park clips you'll want soon — not on a layer yet — where they're always in view. One click sends any of them to the selected layer.</p>
-      <ul class="points" lang="ja">
-        <li>アクティブなレイヤーが無いときに選んだ素材は、自動でストックへ</li>
-        <li>10個を超えると、古いものから押し出される</li>
-        <li>「こんな展開が来そう」な素材や、必ずかける曲の MV、ロゴの置き場に</li>
-      </ul>
-      <ul class="points" lang="en">
-        <li>Clips you pick with no active layer go straight to the stock</li>
-        <li>Past ten, the oldest one drops off</li>
-        <li>Handy for clips you sense are coming, the music video you'll always play, or your logos</li>
-      </ul>
+      <p lang="ja">クリックで、選んでいるレイヤーへ。10個まで置けます。</p>
+      <p lang="en">Click to send a clip to the selected layer. Holds up to ten.</p>
       <img class="frame wide" src="../assets/onomflow-stock.jpg" width="2043" height="120" loading="lazy" alt="10個のストックが並んだ列">
     </div>
   </section>
@@ -486,23 +434,10 @@
   <section class="show">
     <div class="wrap split flip">
       <div>
-        <div class="tag">MIDI</div>
         <h2 lang="ja">8列のコントローラーで、<br>8つのレイヤーを</h2>
         <h2 lang="en">Eight channel strips,<br>eight layers</h2>
-        <p lang="ja">Novation Launch Control XL シリーズや Akai APC シリーズのような、ノブ・フェーダー・ボタンが8列並ぶコントローラーと相性抜群。1列を1レイヤーに、MIDI Learn で割り当てるだけです。</p>
-        <p lang="en">A natural fit for controllers with eight strips of knobs, faders and buttons, like the Novation Launch Control XL and Akai APC series. One strip per layer, mapped with MIDI Learn.</p>
-        <ul class="points" lang="ja">
-          <li>エフェクトのオン・オフもパラメータも割り当てられる</li>
-          <li>ノブエフェクトで、ノブ1つにエフェクトをまとめられる</li>
-          <li>押している間だけレイヤーを 100% で出すボタンも作れる</li>
-          <li>スナップショットも、ボタン1つで呼び出せる</li>
-        </ul>
-        <ul class="points" lang="en">
-          <li>Map effect toggles and parameters too</li>
-          <li>Put a whole set of effects on one knob with knob effects</li>
-          <li>Map a button that shows a layer at 100% only while held</li>
-          <li>Recall snapshots with a single button</li>
-        </ul>
+        <p lang="ja">Novation Launch Control XL や Akai APC など。MIDI Learn で割り当てます。</p>
+        <p lang="en">Novation Launch Control XL, Akai APC and more. Map them with MIDI Learn.</p>
       </div>
       <div>
         <figure class="ctrl" aria-label="8列のコントローラー。各列のノブ・フェーダー・ボタンが L1〜L8 に対応">
@@ -517,11 +452,10 @@
   <section class="show" id="mirage">
     <div class="wrap split">
       <div>
-        <div class="tag">MIRAGE COMPOSER</div>
         <h2 lang="ja">BPMも色も文字も、<br>ジェネ素材へ</h2>
         <h2 lang="en">BPM, colors and text,<br>straight into generative clips</h2>
-        <p lang="ja"><a href="../mirage-composer/">Mirage Composer</a> で作った作品を、そのままジェネ素材として描きます。タップしたBPMや拍、色、文字が作品へ届きます。作品の側では、<strong>ONOM FLOW Input</strong> パッチを1つ置くだけで、まとめて受け取れます。</p>
-        <p lang="en">Compositions from <a href="../mirage-composer/">Mirage Composer</a> play as generative clips, and receive your tapped BPM, beat, colors and text. In the composition, a single <strong>ONOM FLOW Input</strong> patch picks them all up.</p>
+        <p lang="ja"><a href="../mirage-composer/">Mirage Composer</a> の作品を、そのまま素材に。BPM・拍・色・文字は <strong>ONOM FLOW Input</strong> パッチで受け取れます。</p>
+        <p lang="en">Play <a href="../mirage-composer/">Mirage Composer</a> compositions as clips. The <strong>ONOM FLOW Input</strong> patch receives BPM, beat, colors and text.</p>
         <div class="mirage-card">
           <img src="../assets/mirage-icon.png" width="72" height="72" alt="">
           <div>
@@ -551,26 +485,25 @@
 
   <section class="show" id="start">
     <div class="wrap">
-      <div class="tag">GET STARTED</div>
       <h2 lang="ja">はじめかたは3ステップ</h2>
       <h2 lang="en">Three steps to start</h2>
       <ol class="steps" lang="ja">
-        <li><b>素材を入れる</b>書類フォルダの「ONOMFLOW」に入れるか、ウィンドウへドラッグ。はじめはサンプルのジェネ素材も入っています。</li>
+        <li><b>素材を入れる</b>書類フォルダの「ONOMFLOW」に入れるか、ウィンドウへドラッグ。</li>
         <li><b>レイヤーを選んで、素材をクリック</b>選んだ素材が、そのレイヤーに入ります。</li>
-        <li><b>フェーダーで出す</b>alpha を上げると映像が出ます。下げれば消え、ほかのレイヤーと重ねて混ぜられます。</li>
+        <li><b>フェーダーで出す</b>alpha を上げると映像が出ます。</li>
       </ol>
       <ol class="steps" lang="en">
-        <li><b>Add your clips</b>Put them in the “ONOMFLOW” folder in Documents, or drag them onto the window. Sample generative clips are there to start with.</li>
+        <li><b>Add your clips</b>Put them in the “ONOMFLOW” folder in Documents, or drag them onto the window.</li>
         <li><b>Select a layer, click a clip</b>The clip goes straight to that layer.</li>
-        <li><b>Bring it in with a fader</b>Raise alpha to show it, pull it down to hide it, and blend it with the other layers.</li>
+        <li><b>Bring it in with a fader</b>Raise alpha to show it.</li>
       </ol>
       <figure class="video">
         <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/yDH9HmJjl9w" title="【ONOMFLOW】動画素材読み込み" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
         <figcaption lang="ja">動画で見る：素材の読み込み</figcaption>
         <figcaption lang="en">Watch: loading your clips</figcaption>
       </figure>
-      <p class="steps-note" lang="ja">素材が無ければ、無料の <a href="../mirage-composer/">Mirage Composer</a> のデモを素材フォルダに保存すれば、ジェネ素材として使えます。</p>
-      <p class="steps-note" lang="en">No footage yet? Save a demo from the free <a href="../mirage-composer/">Mirage Composer</a> into your media folder and play it as a generative clip.</p>
+      <p class="steps-note" lang="ja">素材が無ければ、無料の <a href="../mirage-composer/">Mirage Composer</a> のデモも使えます。</p>
+      <p class="steps-note" lang="en">No clips yet? The demos in the free <a href="../mirage-composer/">Mirage Composer</a> work too.</p>
       <div class="cta">
         <a class="btn primary" href="https://apps.apple.com/jp/app/onom-flow/id6824899360" lang="ja">Mac App Store で入手</a>
         <a class="btn primary" href="https://apps.apple.com/app/onom-flow/id6824899360" lang="en">Get it on the Mac App Store</a>
@@ -582,8 +515,8 @@
     <div class="wrap">
       <h2 lang="ja">素材は HAP がおすすめ</h2>
       <h2 lang="en">HAP is the way to go</h2>
-      <p class="more-lead" lang="ja">H.264 や ProRes もそのまま再生できますが、HAP にすると切り替えが速く、8レイヤーでも負荷が安定します。変換には、ほかの開発者が公開している無料のツールが使えます。</p>
-      <p class="more-lead" lang="en">H.264 and ProRes play as they are, but HAP switches faster and stays light across eight layers. To convert, you can use free tools made by other developers.</p>
+      <p class="more-lead" lang="ja">H.264 や ProRes も再生できますが、HAP のほうが切り替えが速く、負荷も安定します。</p>
+      <p class="more-lead" lang="en">H.264 and ProRes play too, but HAP switches faster and keeps the load steady.</p>
       <ul lang="ja">
         <li><strong><a href="https://www.shutterencoder.com/" target="_blank" rel="noopener">Shutter Encoder</a></strong><span class="by">開発：Paul Pacifico</span>無料。ファイルを落として「HAP」を選び、まとめて書き出し。</li>
         <li><strong><a href="https://synapserack.com/ja/tools/" target="_blank" rel="noopener">SynapseRack Media Encoder</a></strong><span class="by">開発：SynapseRack</span>無料。HAP へのまとめ変換に絞ったエンコーダー。</li>
@@ -647,8 +580,8 @@
     <div class="wrap">
       <h2 lang="ja">無料で4レイヤー。<br>5,000円の買い切りで8レイヤー。</h2>
       <h2 lang="en">Four layers free.<br>Eight for ¥5,000, once.</h2>
-      <p lang="ja">無料版も期限なしで、すべての機能が使えます。4レイヤーあれば、はじめてのVJには十分。足りなくなったら、5,000円の買い切りで8レイヤーに。サブスクはありません。</p>
-      <p lang="en">The free version has every feature and never expires. Four layers are plenty when you're starting out. When you need more, unlock eight with a single ¥5,000 purchase — no subscription.</p>
+      <p lang="ja">無料版も期限なしで、すべての機能が使えます。</p>
+      <p lang="en">The free version has every feature and no time limit.</p>
       <div class="layers" aria-hidden="true">
         <span class="free">L1</span><span class="free">L2</span><span class="free">L3</span><span class="free">L4</span>
         <span>L5</span><span>L6</span><span>L7</span><span>L8</span>
