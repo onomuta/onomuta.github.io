@@ -86,6 +86,90 @@
     box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
   }
 
+  /* Pull-to-record demo: one 9 s loop. Lengths are in the app screen's own 660×1434 grid (--u = 1 px of it). */
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .demo { background: #000; container-type: inline-size; }
+  .demo .screen { --u: calc(100cqw / 660); position: relative; aspect-ratio: 660 / 1434; overflow: hidden; font: 600 calc(18 * var(--u))/1 -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; color: #fff; }
+  .demo .bar { position: absolute; inset: 0 0 auto; height: calc(90 * var(--u)); background: url(../assets/camthread-stream-ja.jpg) top / 100% auto no-repeat; z-index: 2; }
+  .demo .stage, .demo .olds { position: absolute; inset: 0; }
+  .demo .card { position: absolute; left: calc(12 * var(--u)); top: calc((100 + 373 * var(--n, 0)) * var(--u)); width: calc(636 * var(--u)); height: calc(358 * var(--u)); border-radius: calc(24 * var(--u)); overflow: hidden; background: #0f0f0f; }
+  .demo .card img, .demo video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .demo video::-webkit-media-controls-start-playback-button { display: none; }
+  .demo b, .demo em, .demo .card > i { position: absolute; font-style: normal; text-shadow: 0 0 calc(6 * var(--u)) rgba(0, 0, 0, .6); }
+  .demo b { left: calc(30 * var(--u)); top: calc(26 * var(--u)); font-size: calc(21 * var(--u)); }
+  .demo em { right: calc(15 * var(--u)); top: calc(15 * var(--u)); width: calc(51 * var(--u)); line-height: calc(51 * var(--u)); text-align: center; border-radius: 50%; background: rgba(0, 0, 0, .45); font-size: calc(16 * var(--u)); }
+  .demo .card > i { right: calc(16 * var(--u)); bottom: calc(15 * var(--u)); font-size: calc(16 * var(--u)); font-weight: 500; }
+  .demo .next, .demo .now { opacity: 0; }
+  .demo .ring { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; }
+  .demo .ring svg { width: calc(98 * var(--u)); fill: none; stroke: rgba(255, 255, 255, .25); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+  .demo .go { stroke: #fff; stroke-dasharray: 1 2; stroke-dashoffset: 1; transform: rotate(-90deg); transform-origin: center; }
+  .demo .rec .go { stroke: #ff3b30; }
+  .demo .arrow { stroke: #fff; stroke-width: 3.5; }
+  .demo .dot { fill: #ff3b30; stroke: none; }
+  .demo .pull .dot, .demo .s2 { opacity: 0; }
+  .demo .ring span { position: absolute; top: calc(236 * var(--u)); text-shadow: 0 0 calc(6 * var(--u)) rgba(0, 0, 0, .8); }
+  .demo .finger { position: absolute; left: calc(430 * var(--u)); top: calc(360 * var(--u)); width: calc(96 * var(--u)); height: calc(96 * var(--u)); border-radius: 50%; background: rgba(255, 255, 255, .5); border: calc(4 * var(--u)) solid rgba(255, 255, 255, .95); box-shadow: 0 calc(6 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, .5); opacity: 0; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .demo .stage, .demo .stage * { animation: 9s linear infinite; }
+    .demo .stage { animation-name: d-loop; }
+    .demo .olds { animation-name: d-olds; }
+    .demo .take { animation-name: d-take; }
+    .demo .next { animation-name: d-next; }
+    .demo .tags { animation-name: d-tags; }
+    .demo .now { animation-name: d-now; }
+    .demo .pull { animation-name: d-pull; }
+    .demo .pull .go { animation-name: d-pullgo; }
+    .demo .pull .arrow, .demo .s1 { animation-name: d-before; }
+    .demo .pull .dot, .demo .s2 { animation-name: d-ready; }
+    .demo .rec { animation-name: d-rec; }
+    .demo .rec .go { animation-name: d-recgo; }
+    .demo .finger { animation-name: d-finger; }
+  }
+  @keyframes d-loop { 0%, 97.5%, 100% { opacity: 0; } 3%, 95% { opacity: 1; } }
+  @keyframes d-olds {
+    0%, 10% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+    23%, 30% { transform: translateY(calc(259 * var(--u))); opacity: 1; animation-timing-function: ease-in; }
+    33.5%, 56% { transform: translateY(calc(900 * var(--u))); opacity: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1.08); }
+    63%, 100% { transform: translateY(calc(373 * var(--u))); opacity: 1; }
+  }
+  @keyframes d-take {
+    0%, 10% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+    23%, 30% { transform: translateY(calc(259 * var(--u))); animation-timing-function: ease-out; }
+    33.5%, 56% { transform: translateY(calc(438 * var(--u))); animation-timing-function: cubic-bezier(.2, .9, .3, 1.08); }
+    63%, 100% { transform: translateY(calc(373 * var(--u))); }
+  }
+  @keyframes d-next {
+    0%, 56% { transform: translateY(calc(-480 * var(--u))); opacity: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1.05); }
+    63%, 100% { transform: none; opacity: 1; }
+  }
+  @keyframes d-tags { 0%, 30% { opacity: 1; } 32%, 100% { opacity: 0; } }
+  @keyframes d-now { 0%, 62% { opacity: 0; } 65%, 100% { opacity: 1; } }
+  @keyframes d-pull {
+    0%, 10.5% { opacity: 0; transform: scale(.7); }
+    13% { opacity: 1; }
+    23%, 30% { opacity: 1; transform: none; }
+    31.5%, 100% { opacity: 0; transform: none; }
+  }
+  @keyframes d-pullgo { 0%, 10% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(.3, 0, .3, 1); } 23%, 100% { stroke-dashoffset: 0; } }
+  @keyframes d-before { 0%, 22% { opacity: 1; } 23%, 100% { opacity: 0; } }
+  @keyframes d-ready { 0%, 22% { opacity: 0; } 23%, 100% { opacity: 1; } }
+  @keyframes d-rec { 0%, 32% { opacity: 0; } 33.8%, 55.8% { opacity: 1; } 56.2%, 100% { opacity: 0; } }
+  @keyframes d-recgo { 0%, 33.8% { stroke-dashoffset: 1; } 56%, 100% { stroke-dashoffset: 0; } }
+  @keyframes d-finger {
+    0%, 5% { opacity: 0; transform: scale(1.5); }
+    8%, 10% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+    23%, 29% { opacity: 1; transform: translateY(calc(259 * var(--u))); animation-timing-function: ease-out; }
+    33%, 100% { opacity: 0; transform: translateY(calc(259 * var(--u))) scale(1.8); }
+  }
+  /* Without motion: a still of the moment before letting go. */
+  @media (prefers-reduced-motion: reduce) {
+    .demo .olds, .demo .take, .demo .finger { transform: translateY(calc(259 * var(--u))); }
+    .demo .pull, .demo .finger, .demo .pull .dot, .demo .s2 { opacity: 1; }
+    .demo .pull .go { stroke-dashoffset: 0; }
+    .demo .pull .arrow, .demo .s1 { opacity: 0; }
+  }
+
   .show { padding: 120px 0 0; }
   .tag { font: 700 12px/1 var(--mono); letter-spacing: 0.16em; color: var(--accent); }
   .show h2, .more h2 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.2; margin: 14px 0 14px; }
@@ -183,9 +267,27 @@
           <li>Tap the camera to switch lenses or use the front camera</li>
         </ul>
       </div>
-      <div class="phone">
-        <img src="../assets/camthread-pull-ja.jpg" width="660" height="1434" loading="lazy" lang="ja" alt="画面を下に引いて「離すと撮影」と出ているところ">
-        <img src="../assets/camthread-pull-en.jpg" width="660" height="1434" loading="lazy" lang="en" alt="The screen pulled down, showing “Release to record”">
+      <div class="phone demo">
+        <span class="sr" lang="ja">操作の動き：画面を下に引いて離すと、カメラが中央で2秒だけ録画し、撮れた動画がカメラのすぐ下に入る</span>
+        <span class="sr" lang="en">How it works: pull the screen down and let go. The camera records for two seconds, then the new clip appears just below it</span>
+        <div class="screen" aria-hidden="true">
+          <div class="bar"></div>
+          <div class="stage">
+            <div class="olds">
+              <div class="card" style="--n:1"><img src="../assets/camthread-clip-face.jpg" alt=""><i lang="ja">2 時間前</i><i lang="en">2 hours ago</i></div>
+              <div class="card" style="--n:2"><img src="../assets/camthread-clip-flower.jpg" alt=""><i lang="ja">昨日</i><i lang="en">yesterday</i></div>
+              <div class="card" style="--n:3"><img src="../assets/camthread-clip-leaves.jpg" alt=""></div>
+            </div>
+            <div class="card next"><video src="../assets/camthread-live.mp4" poster="../assets/camthread-live.jpg" muted autoplay loop playsinline></video><b lang="ja">日々</b><b lang="en">Everyday</b><em>1×</em></div>
+            <div class="card take"><video src="../assets/camthread-live.mp4" poster="../assets/camthread-live.jpg" muted autoplay loop playsinline></video>
+              <div class="tags"><b lang="ja">日々</b><b lang="en">Everyday</b><em>1×</em></div>
+              <i class="now" lang="ja">今</i><i class="now" lang="en">now</i>
+              <div class="ring pull"><svg viewBox="0 0 66 66"><circle cx="33" cy="33" r="30"/><circle class="go" cx="33" cy="33" r="30" pathLength="1"/><path class="arrow" d="M33 23v19m-8-8 8 8 8-8"/><circle class="dot" cx="33" cy="33" r="11"/></svg><span class="s1" lang="ja">引っ張って撮影</span><span class="s1" lang="en">Pull to record</span><span class="s2" lang="ja">離すと撮影</span><span class="s2" lang="en">Release to record</span></div>
+              <div class="ring rec"><svg viewBox="0 0 66 66"><circle cx="33" cy="33" r="30"/><circle class="go" cx="33" cy="33" r="30" pathLength="1"/><circle class="dot" cx="33" cy="33" r="9"/></svg></div>
+            </div>
+            <div class="finger"></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -327,5 +429,19 @@
 </footer>
 
 <script src="doc.js"></script>
+<script>
+  // The demo's camera picture plays only while it is on screen, and stays still with Reduce Motion on.
+  (function () {
+    var videos = document.querySelectorAll(".demo video"), still = matchMedia("(prefers-reduced-motion: reduce)");
+    var seen = false;
+    function update() {
+      videos.forEach(function (v) {
+        if (seen && !still.matches) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause();
+      });
+    }
+    new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; update(); }).observe(document.querySelector(".demo"));
+    still.addEventListener("change", update);
+  })();
+</script>
 </body>
 </html>
