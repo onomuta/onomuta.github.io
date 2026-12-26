@@ -280,13 +280,24 @@
     dl.spec { grid-template-columns: 1fr; gap: 2px; }
     dl.spec dd { margin-bottom: 10px; }
   }
+  .nav-get {
+    display: inline-flex; align-items: center; padding: 8px 14px; border-radius: 999px;
+    background: var(--accent); color: #0b0b0c; font-size: 12px; line-height: 1; font-weight: 700; text-decoration: none; white-space: nowrap;
+  }
   .nav-apps {
     display: flex; align-items: center; gap: 7px; padding: 6px 12px 6px 10px; border-radius: 999px;
     border: 1px solid var(--rule); color: var(--muted); font-size: 13px; font-weight: 600; text-decoration: none;
   }
   .nav-apps:hover { color: var(--text); border-color: var(--muted); }
   .nav-apps svg { width: 13px; height: 13px; fill: currentColor; }
+  .lang-toggle button { white-space: nowrap; }
   @media (max-width: 640px) { .nav-apps { padding: 8px; } .nav-apps span { display: none !important; } }
+  @media (max-width: 420px) {
+    header.top .wrap { gap: 8px; }
+    header.top .brand img { display: none; }
+    .nav-get { padding: 8px 12px; }
+    .lang-toggle button { padding: 7px 9px; }
+  }
 </style>
 </head>
 <body>
@@ -295,6 +306,8 @@
   <div class="wrap">
     <a class="brand" href="#" aria-label="ONOM FLOW"><img src="../assets/onomflow-icon.png" alt=""><svg class="logo-sm" viewBox="0 0 59 6" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M6 6H0V0H6V6ZM13 6H11V2H9V6H7V0H13V6ZM20 6H14V0H20V6ZM29 6H27V2H26V6H24V2H23V6H21V0H29V6ZM36 2H32V3H36V5H32V6H30V0H36V2ZM39 4H43V6H37V0H39V4ZM50 6H44V0H50V6ZM53 4H54V0H56V4H57V0H59V6H51V0H53V4ZM2 4H4V2H2V4ZM16 4H18V2H16V4ZM46 4H48V2H46V4Z"/></svg></a>
     <div class="spacer"></div>
+    <a class="nav-get" href="https://apps.apple.com/jp/app/onom-flow/id6824899360" lang="ja">入手</a>
+    <a class="nav-get" href="https://apps.apple.com/app/onom-flow/id6824899360" lang="en">Get</a>
     <a class="nav-apps" href="../"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="5" height="5" rx="1.2"/><rect x="8" y="1" width="5" height="5" rx="1.2"/><rect x="1" y="8" width="5" height="5" rx="1.2"/><rect x="8" y="8" width="5" height="5" rx="1.2"/></svg><span lang="ja">アプリ一覧</span><span lang="en">All apps</span></a>
     <div class="lang-toggle" role="group" aria-label="Language">
       <button type="button" data-set-lang="ja" aria-pressed="true">日本語</button>
@@ -558,6 +571,10 @@
       </figure>
       <p class="steps-note" lang="ja">素材が無ければ、無料の <a href="../mirage-composer/">Mirage Composer</a> のデモを素材フォルダに保存すれば、ジェネ素材として使えます。</p>
       <p class="steps-note" lang="en">No footage yet? Save a demo from the free <a href="../mirage-composer/">Mirage Composer</a> into your media folder and play it as a generative clip.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://apps.apple.com/jp/app/onom-flow/id6824899360" lang="ja">Mac App Store で入手</a>
+        <a class="btn primary" href="https://apps.apple.com/app/onom-flow/id6824899360" lang="en">Get it on the Mac App Store</a>
+      </div>
     </div>
   </section>
 
@@ -644,6 +661,10 @@
       </div>
       <p class="price-note" lang="ja">価格は日本での税込です。日本以外の国では、App Store のその国の価格になります。</p>
       <p class="price-note" lang="en">Price in Japan, tax included. Other countries use the App Store's local price.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://apps.apple.com/jp/app/onom-flow/id6824899360" lang="ja">Mac App Store で入手</a>
+        <a class="btn primary" href="https://apps.apple.com/app/onom-flow/id6824899360" lang="en">Get it on the Mac App Store</a>
+      </div>
     </div>
   </section>
 

@@ -69,7 +69,7 @@
     border: 1px solid var(--rule); color: var(--text); background: var(--panel);
   }
   .btn.primary { background: var(--accent); color: #06210f; border-color: var(--accent); }
-  .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+  .note, .show p.note { color: var(--muted); font-size: 14px; margin-top: 14px; }
   .shot { margin: 44px auto 0; }
   .shot img { border-radius: 14px; border: 1px solid var(--rule); box-shadow: 0 30px 80px rgba(0,0,0,0.6); }
 
@@ -170,6 +170,8 @@
         <a class="btn primary" href="https://github.com/onomuta/MIDISimulator/releases/latest" lang="en">Download free</a>
         <a class="btn" href="https://github.com/onomuta/MIDISimulator">GitHub</a>
       </div>
+      <p class="note" lang="ja">Apple の公証済みなので、警告なしに開けます。</p>
+      <p class="note" lang="en">Notarized by Apple, so it opens without a warning.</p>
     </div>
     <figure class="shot wrap">
       <img src="../assets/midisimulator-window.jpg" width="2118" height="1114" alt="MIDISimulator のウィンドウ。左に Launchpad の 8×8 のパッド、右に Launch Control XL MK2 のノブ・フェーダー・ボタン">
@@ -228,16 +230,18 @@
   <section class="show">
     <div class="wrap">
       <div class="tag">SWITCH TO HARDWARE</div>
-      <h2 lang="ja">覚えさせた割り当てが、<br>そのまま実機でも</h2>
-      <h2 lang="en">Mappings you learn<br>carry over to the real device</h2>
-      <p lang="ja">仮想の機器は実機と同じポート名なので、機器の名前で割り当てを見分けるアプリなら、ここで覚えさせた割り当てが実機でもそのまま効きます。実機を使うときは、スイッチで仮想の機器を切っておきます。</p>
+      <h2 lang="ja">覚えさせた割り当てを、<br>実機へ引き継ぐ</h2>
+      <h2 lang="en">Carry your mappings over<br>to the real device</h2>
+      <p lang="ja">仮想の機器は実機と同じポート名なので、機器の名前で割り当てを見分けるアプリなら、ここで覚えさせた割り当てを実機でも使えます。実機を使うときは、スイッチで仮想の機器を切っておきます。</p>
       <p lang="en">The virtual devices use the same port names as the hardware, so apps that tell devices apart by name keep your mappings when you plug in the real thing. Switch the virtual device off when you use the hardware.</p>
+      <p class="note" lang="ja">Launch Control XL MK2 と Launchpad Pro（初代・MK3）は資料をもとに再現したもので、実機ではまだ確かめていません。本番で使う前に、実機で割り当てを確認してください。</p>
+      <p class="note" lang="en">Launch Control XL MK2 and Launchpad Pro (original and MK3) are recreated from documentation and haven't been checked against the hardware yet. Test your mappings on the real device before a show.</p>
       <div class="flow">
         <div><b>MIDISimulator</b><span lang="ja">家で割り当てを作る</span><span lang="en">Map at home</span></div>
         <i aria-hidden="true">→</i>
         <div><b><a href="../onomflow/">ONOM FLOW</a></b><span lang="ja">などの VJ アプリ・DAW</span><span lang="en">or any VJ app or DAW</span></div>
         <i aria-hidden="true">→</i>
-        <div><b lang="ja">実機</b><b lang="en">Hardware</b><span lang="ja">現場でそのまま使う</span><span lang="en">Use it as is at the venue</span></div>
+        <div><b lang="ja">実機</b><b lang="en">Hardware</b><span lang="ja">現場で使う</span><span lang="en">Use it at the venue</span></div>
       </div>
     </div>
   </section>
@@ -258,6 +262,10 @@
         <dt>Price</dt><dd>Free</dd>
         <dt>Get it</dt><dd><a href="https://github.com/onomuta/MIDISimulator/releases/latest">GitHub Releases</a></dd>
       </dl>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/onomuta/MIDISimulator/releases/latest" lang="ja">無料でダウンロード</a>
+        <a class="btn primary" href="https://github.com/onomuta/MIDISimulator/releases/latest" lang="en">Download free</a>
+      </div>
     </div>
   </section>
 </main>
