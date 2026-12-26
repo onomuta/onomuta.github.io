@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ja" data-lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CamThread — 2秒動画をためて、1本にまとめる</title>
+<meta name="description" content="2秒の動画を撮りためて、好きな範囲を1本にまとめる iPhone 用カメラアプリ。下に引いて離すだけで撮れます。アカウント不要、広告なし。">
+<meta property="og:title" content="CamThread">
+<meta property="og:description" content="2秒動画をためて、1本にまとめる iPhone 用カメラアプリ。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onomuta.github.io/camthread/">
+<meta property="og:image" content="https://onomuta.github.io/assets/og-camthread.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://onomuta.github.io/camthread/">
+<link rel="icon" href="../assets/camthread-icon.png">
+<link rel="apple-touch-icon" href="../assets/camthread-icon.png">
+<style>
+  :root {
+    --bg: #0c0c0e;
+    --panel: #161618;
+    --rule: #2a2a2e;
+    --text: #f4f4f6;
+    --body: #c9c9cf;
+    --muted: #8e8e95;
+    --accent: #ffd65c;
+    --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Helvetica Neue", sans-serif;
+  }
+  html[data-lang="ja"] [lang="en"], html[data-lang="en"] [lang="ja"] { display: none !important; }
+  a { color: var(--accent); }
+  img { display: block; max-width: 100%; height: auto; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(12, 12, 14, 0.82);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+  }
+  header.top .wrap { display: flex; align-items: center; gap: 12px; height: 56px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; color: var(--text); }
+  .brand img { width: 28px; height: 28px; }
+  .spacer { flex: 1; }
+  .nav-apps {
+    display: flex; align-items: center; gap: 7px; padding: 6px 12px 6px 10px; border-radius: 999px;
+    border: 1px solid var(--rule); color: var(--muted); font-size: 13px; font-weight: 600; text-decoration: none;
+  }
+  .nav-apps:hover { color: var(--text); border-color: var(--muted); }
+  .nav-apps svg { width: 13px; height: 13px; fill: currentColor; }
+  .lang-toggle { display: flex; border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; font: 600 12px/1 var(--mono); }
+  .lang-toggle button { background: none; border: 0; color: var(--muted); padding: 7px 11px; cursor: pointer; font: inherit; }
+  .lang-toggle button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+
+  .hero { padding: 64px 0 0; position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: -30% -10% auto; height: 720px; z-index: -1;
+    background: radial-gradient(closest-side, rgba(255, 214, 92, 0.18), transparent 70%);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+  .hero .icon { width: 104px; height: 104px; }
+  .hero h1 { font-size: clamp(42px, 7vw, 72px); line-height: 1.05; margin: 18px 0 18px; letter-spacing: -0.01em; }
+  .hero p.lead { font-size: clamp(17px, 2.2vw, 20px); color: #dedee3; margin: 0; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 22px; border-radius: 999px; font-weight: 700; text-decoration: none;
+    border: 1px solid var(--rule); color: var(--text); background: var(--panel);
+  }
+  .btn.store { border-color: var(--accent); color: var(--accent); background: rgba(255, 214, 92, 0.08); }
+  .movie { margin-top: 28px; border-radius: 14px; border: 1px solid var(--rule); width: 100%; }
+  .pro { display: inline-block; vertical-align: 3px; margin-left: 10px; padding: 5px 9px; border-radius: 999px; background: var(--accent); color: var(--bg); font: 700 11px/1 var(--mono); letter-spacing: 0.06em; }
+  .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+
+  .phone {
+    justify-self: center; width: 100%; max-width: 330px;
+    border-radius: 34px; border: 6px solid #232326; overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  }
+
+  .show { padding: 120px 0 0; }
+  .tag { font: 700 12px/1 var(--mono); letter-spacing: 0.16em; color: var(--accent); }
+  .show h2, .more h2 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.2; margin: 14px 0 14px; }
+  .show p { color: var(--body); font-size: 17px; margin: 0; max-width: 34em; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .split.flip > :first-child { order: 2; }
+  .points { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 8px; }
+  .points li { color: var(--body); padding-left: 20px; position: relative; }
+  .points li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 8px; height: 2px; background: var(--accent); }
+
+  .ways { display: grid; gap: 10px; margin-top: 24px; }
+  .ways div {
+    display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: baseline;
+    padding: 14px 18px; border-radius: 12px; background: var(--panel); border: 1px solid var(--rule);
+  }
+  .ways b { font: 700 13px/1.4 var(--mono); color: var(--accent); letter-spacing: 0.04em; }
+  .ways span { color: var(--body); }
+
+  .more { padding: 120px 0 0; }
+  .more h2 { font-size: clamp(22px, 3vw, 28px); margin: 0 0 24px; }
+  dl.spec { display: grid; grid-template-columns: max-content 1fr; gap: 10px 28px; margin: 0; }
+  dl.spec dt { color: var(--muted); }
+  dl.spec dd { margin: 0; }
+
+  footer { margin-top: 120px; border-top: 1px solid var(--rule); padding: 32px 0 48px; color: var(--muted); font-size: 13px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  footer a { color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .hero-grid, .split { grid-template-columns: 1fr; gap: 40px; }
+    .split.flip > :first-child { order: 0; }
+    .show, .more { padding-top: 88px; }
+  }
+  @media (max-width: 640px) {
+    .hero { padding-top: 40px; }
+    .nav-apps { padding: 8px; } .nav-apps span { display: none !important; }
+    .ways div { grid-template-columns: 1fr; gap: 2px; }
+    dl.spec { grid-template-columns: 1fr; gap: 2px; }
+    dl.spec dd { margin-bottom: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="../assets/camthread-icon.png" alt="">CamThread</a>
+    <div class="spacer"></div>
+    <a class="nav-apps" href="../"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="5" height="5" rx="1.2"/><rect x="8" y="1" width="5" height="5" rx="1.2"/><rect x="1" y="8" width="5" height="5" rx="1.2"/><rect x="8" y="8" width="5" height="5" rx="1.2"/></svg><span lang="ja">アプリ一覧</span><span lang="en">All apps</span></a>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" data-set-lang="ja" aria-pressed="true">日本語</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <img class="icon" src="../assets/camthread-icon.png" width="104" height="104" alt="CamThread">
+        <h1>CamThread</h1>
+        <p class="lead" lang="ja">2秒動画をためて、1本にまとめる。<br>開いたらすぐ撮れて、撮った動画が積み重なっていく iPhone 用カメラです。</p>
+        <p class="lead" lang="en">2-second clips, one movie.<br>An iPhone camera that's ready when you open it, and stacks up what you record.</p>
+        <div class="cta">
+          <span class="btn store" lang="ja">App Store で近日公開</span>
+          <span class="btn store" lang="en">Coming soon to the App Store</span>
+          <a class="btn" href="support/" lang="ja">サポート</a>
+          <a class="btn" href="support/" lang="en">Support</a>
+        </div>
+      </div>
+      <div class="phone">
+        <img src="../assets/camthread-stream-ja.jpg" width="660" height="1434" lang="ja" alt="いちばん上にカメラ、その下に撮った動画が並ぶ画面">
+        <img src="../assets/camthread-stream-en.jpg" width="660" height="1434" lang="en" alt="The camera on top with recorded clips stacked below">
+      </div>
+    </div>
+  </section>
+
+  <section class="show">
+    <div class="wrap split">
+      <div>
+        <div class="tag">RECORD</div>
+        <h2 lang="ja">下に引いて、<br>離すだけ</h2>
+        <h2 lang="en">Pull down.<br>Let go.</h2>
+        <p lang="ja">いちばん上が、いつでもカメラ。画面を下に引いて離すと2秒だけ撮れて、そのまま下に積み重なります。</p>
+        <p lang="en">The camera is always at the top. Pull the screen down and let go to record for two seconds. The clip joins the stack below.</p>
+        <ul class="points" lang="ja">
+          <li>2秒で自動的に終わる</li>
+          <li>iPhone は縦に持ったまま、横長（16:9）の動画に</li>
+          <li>カメラをタップして、レンズや前面カメラに切り替え</li>
+        </ul>
+        <ul class="points" lang="en">
+          <li>Recording stops by itself after 2 seconds</li>
+          <li>Hold your iPhone upright and still get widescreen (16:9) video</li>
+          <li>Tap the camera to switch lenses or use the front camera</li>
+        </ul>
+      </div>
+      <div class="phone">
+        <img src="../assets/camthread-pull-ja.jpg" width="660" height="1434" loading="lazy" lang="ja" alt="画面を下に引いて「離すと撮影」と出ているところ">
+        <img src="../assets/camthread-pull-en.jpg" width="660" height="1434" loading="lazy" lang="en" alt="The screen pulled down, showing “Release to record”">
+      </div>
+    </div>
+  </section>
+
+  <section class="show">
+    <div class="wrap split flip">
+      <div>
+        <div class="tag">LOOK BACK, PICK A RANGE</div>
+        <h2 lang="ja">ここから、<br>ここまで</h2>
+        <h2 lang="en">From here<br>to here</h2>
+        <p lang="ja">カレンダーも、連続記録もありません。スクロールして見返し、まとめたい最初の動画を長押しして、最後の動画をタップします。</p>
+        <p lang="en">No calendar to fill and no streak to keep. Scroll back, touch and hold the first clip you want, then tap the last.</p>
+        <ul class="points" lang="ja">
+          <li>画面の中ほどに来た動画が動き出す</li>
+          <li>日付を選んで、そのころの動画へ移動</li>
+        </ul>
+        <ul class="points" lang="en">
+          <li>Clips play as they reach the middle of the screen</li>
+          <li>Pick a date to jump to the clips from that time</li>
+        </ul>
+      </div>
+      <div class="phone">
+        <img src="../assets/camthread-range-ja.jpg" width="660" height="1434" loading="lazy" lang="ja" alt="3本の動画を選び、下に「書き出し」ボタンが出ている画面">
+        <img src="../assets/camthread-range-en.jpg" width="660" height="1434" loading="lazy" lang="en" alt="Three clips selected, with the Export button below">
+      </div>
+    </div>
+  </section>
+
+  <section class="show">
+    <div class="wrap split">
+      <div>
+        <div class="tag">EXPORT</div>
+        <h2 lang="ja">まとめて<br>1本の動画に</h2>
+        <h2 lang="en">All in<br>one movie</h2>
+        <p lang="ja">選んだ動画をつないで、フルHD・60fpsの1本に。写真に保存するか、そのまま共有できます。</p>
+        <p lang="en">Your clips are joined into one Full HD movie at 60 fps. Save it to Photos or share it right away.</p>
+        <ul class="points" lang="ja">
+          <li>一度に300本（10分）まで</li>
+          <li>撮影した日時の表示、音声、並び順を選べる</li>
+        </ul>
+        <ul class="points" lang="en">
+          <li>Up to 300 clips (10 minutes) at once</li>
+          <li>Choose the order, and whether to keep the sound and show the date and time</li>
+        </ul>
+      </div>
+      <img class="movie" src="../assets/camthread-movie.jpg" width="1280" height="720" loading="lazy" alt="2026.12.26 23:49 — CamThread">
+    </div>
+  </section>
+
+  <section class="show">
+    <div class="wrap split flip">
+      <div>
+        <div class="tag">THREADS <span class="pro">PRO</span></div>
+        <h2 lang="ja">テーマごとに<br>分けられる</h2>
+        <h2 lang="en">A thread for<br>every theme</h2>
+        <p lang="ja">「さんぽ」「おうち」のように、スレッドを分けてためられます。左右にスワイプして切り替えます。</p>
+        <p lang="en">Keep walks, home and trips apart, each in its own thread. Swipe left or right to switch.</p>
+        <ul class="points" lang="ja">
+          <li>スレッドごとに背景色を選べる（8色）</li>
+          <li>撮った動画は、あとから別のスレッドへ移せる</li>
+        </ul>
+        <ul class="points" lang="en">
+          <li>A background color for each thread, from eight colors</li>
+          <li>Move clips to another thread later</li>
+        </ul>
+      </div>
+      <div class="phone">
+        <img src="../assets/camthread-walks-ja.jpg" width="660" height="1434" loading="lazy" lang="ja" alt="ミント色の背景の「さんぽ」スレッド">
+        <img src="../assets/camthread-walks-en.jpg" width="660" height="1434" loading="lazy" lang="en" alt="The Walks thread with a mint background">
+      </div>
+    </div>
+  </section>
+
+  <section class="show">
+    <div class="wrap split">
+      <div>
+        <div class="tag">YOUR STYLE <span class="pro">PRO</span></div>
+        <h2 lang="ja">色もアイコンも<br>好みのままに</h2>
+        <h2 lang="en">Make it<br>your own</h2>
+        <p lang="ja">撮影も書き出しも無料で使えます。Pro にすると、スレッドの追加や見た目の変更ができます。</p>
+        <p lang="en">Recording and exporting are free. Pro adds more threads and lets you change the look.</p>
+        <ul class="points" lang="ja">
+          <li>書き出した動画に入る日時の色</li>
+          <li>アプリアイコン（8種類）</li>
+          <li>書き出した動画に入るアプリ名を外す</li>
+          <li>一度の購入でずっと使える。サブスクリプションではありません</li>
+        </ul>
+        <ul class="points" lang="en">
+          <li>The color of the date and time in your movies</li>
+          <li>App icons, in eight colors</li>
+          <li>Movies without the app name</li>
+          <li>Pay once and keep it. No subscription</li>
+        </ul>
+      </div>
+      <div class="phone">
+        <img src="../assets/camthread-looks-ja.jpg" width="660" height="1434" loading="lazy" lang="ja" alt="日時の色とアプリアイコンを選ぶ画面">
+        <img src="../assets/camthread-looks-en.jpg" width="660" height="1434" loading="lazy" lang="en" alt="Choosing the date color and app icon">
+      </div>
+    </div>
+  </section>
+
+  <section class="more" id="requirements">
+    <div class="wrap">
+      <h2 lang="ja">動作環境</h2>
+      <h2 lang="en">Requirements</h2>
+      <dl class="spec" lang="ja">
+        <dt>OS</dt><dd>iOS 17 以降</dd>
+        <dt>端末</dt><dd>iPhone</dd>
+        <dt>言語</dt><dd>日本語、英語</dd>
+        <dt>価格</dt><dd>無料（CamThread Pro は買い切り）</dd>
+        <dt>データ</dt><dd>アカウント不要、広告なし。動画は iPhone の中にだけ保存し、開発者には送りません</dd>
+        <dt>サポート</dt><dd><a href="support/">使い方とお問い合わせ</a> · <a href="privacy/">プライバシーポリシー</a></dd>
+      </dl>
+      <dl class="spec" lang="en">
+        <dt>OS</dt><dd>iOS 17 or later</dd>
+        <dt>Devices</dt><dd>iPhone</dd>
+        <dt>Languages</dt><dd>English, Japanese</dd>
+        <dt>Price</dt><dd>Free (CamThread Pro is a one-time purchase)</dd>
+        <dt>Data</dt><dd>No account, no ads. Your videos stay on your iPhone and are never sent to the developer</dd>
+        <dt>Support</dt><dd><a href="support/">Help and contact</a> · <a href="privacy/">Privacy Policy</a></dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Takao Onomura</span>
+    <a href="support/" lang="ja">サポート</a>
+    <a href="support/" lang="en">Support</a>
+    <a href="privacy/" lang="ja">プライバシーポリシー</a>
+    <a href="privacy/" lang="en">Privacy Policy</a>
+    <a href="https://x.com/onom">X</a>
+    <a href="../" lang="ja">アプリ一覧</a>
+    <a href="../" lang="en">All apps</a>
+    <span lang="ja">iPhone は Apple Inc. の商標です。</span>
+    <span lang="en">iPhone is a trademark of Apple Inc.</span>
+  </div>
+</footer>
+
+<script src="doc.js"></script>
+</body>
+</html>
