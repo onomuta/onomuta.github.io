@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CamThread — 撮るも見るも、ひとつづき。</title>
-<meta name="description" content="2秒の動画を撮りためて、好きな範囲を1本にまとめる iPhone 用カメラアプリ。下に引いて離すだけで撮れます。アカウント不要、広告なし。">
+<meta name="description" content="2秒動画のカメラアプリ。下に引いて離すだけで撮れて、まとめて1本の動画にできます。">
 <meta property="og:title" content="CamThread">
-<meta property="og:description" content="撮るも見るも、ひとつづき。2秒の動画を撮りためて、1本にまとめる iPhone 用カメラアプリ。">
+<meta property="og:description" content="撮るも見るも、ひとつづき。2秒動画のカメラアプリ。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://onomuta.github.io/camthread/">
 <meta property="og:image" content="https://onomuta.github.io/assets/og-camthread.png">
@@ -76,8 +76,8 @@
     border: 1px solid var(--rule); color: var(--text); background: var(--panel);
   }
   .btn.store { border-color: var(--accent); color: var(--accent); background: rgba(255, 214, 92, 0.08); }
-  .movie { margin-top: 28px; border-radius: 14px; border: 1px solid var(--rule); width: 100%; }
-  .pro { display: inline-block; vertical-align: 3px; margin-left: 10px; padding: 5px 9px; border-radius: 999px; background: var(--accent); color: var(--bg); font: 700 11px/1 var(--mono); letter-spacing: 0.06em; }
+  .movie { display: block; cursor: pointer; height: auto; border-radius: 14px; border: 1px solid var(--rule); width: 100%; }
+  .pro { display: inline-block; padding: 5px 9px; border-radius: 999px; background: var(--accent); color: var(--bg); font: 700 11px/1 var(--mono); letter-spacing: 0.06em; }
   .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
 
   .phone {
@@ -171,22 +171,11 @@
   }
 
   .show { padding: 120px 0 0; }
-  .tag { font: 700 12px/1 var(--mono); letter-spacing: 0.16em; color: var(--accent); }
   .show h2, .more h2 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.2; margin: 14px 0 14px; }
   .show p { color: var(--body); font-size: 17px; margin: 0; max-width: 34em; }
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
   .split.flip > :first-child { order: 2; }
-  .points { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 8px; }
-  .points li { color: var(--body); padding-left: 20px; position: relative; }
-  .points li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 8px; height: 2px; background: var(--accent); }
 
-  .ways { display: grid; gap: 10px; margin-top: 24px; }
-  .ways div {
-    display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: baseline;
-    padding: 14px 18px; border-radius: 12px; background: var(--panel); border: 1px solid var(--rule);
-  }
-  .ways b { font: 700 13px/1.4 var(--mono); color: var(--accent); letter-spacing: 0.04em; }
-  .ways span { color: var(--body); }
 
   .more { padding: 120px 0 0; }
   .more h2 { font-size: clamp(22px, 3vw, 28px); margin: 0 0 24px; }
@@ -206,7 +195,6 @@
   @media (max-width: 640px) {
     .hero { padding-top: 40px; }
     .nav-apps { padding: 8px; } .nav-apps span { display: none !important; }
-    .ways div { grid-template-columns: 1fr; gap: 2px; }
     dl.spec { grid-template-columns: 1fr; gap: 2px; }
     dl.spec dd { margin-bottom: 10px; }
   }
@@ -232,8 +220,8 @@
       <div>
         <img class="icon" src="../assets/camthread-icon.png" width="104" height="104" alt="CamThread">
         <h1>CamThread</h1>
-        <p class="lead" lang="ja">撮るも見るも、ひとつづき。<br>2秒の動画を撮りためて、好きなところを1本にまとめる iPhone 用カメラです。</p>
-        <p class="lead" lang="en">Shoot and watch in one scroll.<br>An iPhone camera for 2-second clips. Turn any stretch into one movie.</p>
+        <p class="lead" lang="ja">撮るも見るも、ひとつづき。<br>2秒動画のカメラアプリ。</p>
+        <p class="lead" lang="en">Shoot and watch in one scroll.<br>A camera for 2-second clips.</p>
         <div class="cta">
           <span class="btn store" lang="ja">App Store で近日公開</span>
           <span class="btn store" lang="en">Coming soon to the App Store</span>
@@ -251,21 +239,10 @@
   <section class="show">
     <div class="wrap split">
       <div>
-        <div class="tag">RECORD</div>
         <h2 lang="ja">下に引いて、<br>離すだけ</h2>
         <h2 lang="en">Pull down.<br>Let go.</h2>
-        <p lang="ja">いちばん上が、いつでもカメラ。画面を下に引いて離すと2秒だけ撮れて、そのまま下に積み重なります。</p>
-        <p lang="en">The camera is always at the top. Pull the screen down and let go to record for two seconds. The clip joins the stack below.</p>
-        <ul class="points" lang="ja">
-          <li>2秒で自動的に終わる</li>
-          <li>iPhone は縦に持ったまま、横長（16:9）の動画に</li>
-          <li>カメラをタップして、レンズや前面カメラに切り替え</li>
-        </ul>
-        <ul class="points" lang="en">
-          <li>Recording stops by itself after 2 seconds</li>
-          <li>Hold your iPhone upright and still get widescreen (16:9) video</li>
-          <li>Tap the camera to switch lenses or use the front camera</li>
-        </ul>
+        <p lang="ja">2秒で自動的に止まります。</p>
+        <p lang="en">It stops after 2 seconds.</p>
       </div>
       <div class="phone demo">
         <span class="sr" lang="ja">操作の動き：画面を下に引いて離すと、カメラが中央で2秒だけ録画し、撮れた動画がカメラのすぐ下に入る</span>
@@ -278,8 +255,8 @@
               <div class="card" style="--n:2"><img src="../assets/camthread-clip-flower.jpg" alt=""><i lang="ja">昨日</i><i lang="en">yesterday</i></div>
               <div class="card" style="--n:3"><img src="../assets/camthread-clip-leaves.jpg" alt=""></div>
             </div>
-            <div class="card next"><video src="../assets/camthread-live.mp4" poster="../assets/camthread-live.jpg" muted autoplay loop playsinline></video><b lang="ja">日々</b><b lang="en">Everyday</b><em>1×</em></div>
-            <div class="card take"><video src="../assets/camthread-live.mp4" poster="../assets/camthread-live.jpg" muted autoplay loop playsinline></video>
+            <div class="card next"><video src="../assets/camthread-live.mp4" poster="../assets/camthread-live.jpg" muted loop playsinline></video><b lang="ja">日々</b><b lang="en">Everyday</b><em>1×</em></div>
+            <div class="card take"><video src="../assets/camthread-live.mp4" poster="../assets/camthread-live.jpg" muted loop playsinline></video>
               <div class="tags"><b lang="ja">日々</b><b lang="en">Everyday</b><em>1×</em></div>
               <i class="now" lang="ja">今</i><i class="now" lang="en">now</i>
               <div class="ring pull"><svg viewBox="0 0 66 66"><circle cx="33" cy="33" r="30"/><circle class="go" cx="33" cy="33" r="30" pathLength="1"/><path class="arrow" d="M33 23v19m-8-8 8 8 8-8"/><circle class="dot" cx="33" cy="33" r="11"/></svg><span class="s1" lang="ja">引っ張って撮影</span><span class="s1" lang="en">Pull to record</span><span class="s2" lang="ja">離すと撮影</span><span class="s2" lang="en">Release to record</span></div>
@@ -295,19 +272,10 @@
   <section class="show">
     <div class="wrap split flip">
       <div>
-        <div class="tag">LOOK BACK, PICK A RANGE</div>
         <h2 lang="ja">ここから、<br>ここまで</h2>
         <h2 lang="en">From here<br>to here</h2>
-        <p lang="ja">カレンダーも、連続記録もありません。スクロールして見返し、まとめたい最初の動画を長押しして、最後の動画をタップします。</p>
-        <p lang="en">No calendar to fill and no streak to keep. Scroll back, touch and hold the first clip you want, then tap the last.</p>
-        <ul class="points" lang="ja">
-          <li>画面の中ほどに来た動画が動き出す</li>
-          <li>日付を選んで、そのころの動画へ移動</li>
-        </ul>
-        <ul class="points" lang="en">
-          <li>Clips play as they reach the middle of the screen</li>
-          <li>Pick a date to jump to the clips from that time</li>
-        </ul>
+        <p lang="ja">最初を長押し、最後をタップ。</p>
+        <p lang="en">Hold the first clip, tap the last.</p>
       </div>
       <div class="phone">
         <img src="../assets/camthread-range-ja.jpg" width="660" height="1434" loading="lazy" lang="ja" alt="3本の動画を選び、下に「書き出し」ボタンが出ている画面">
@@ -319,40 +287,23 @@
   <section class="show">
     <div class="wrap split">
       <div>
-        <div class="tag">EXPORT</div>
         <h2 lang="ja">まとめて<br>1本の動画に</h2>
         <h2 lang="en">All in<br>one movie</h2>
-        <p lang="ja">選んだ動画をつないで、フルHD・60fpsの1本に。写真に保存するか、そのまま共有できます。</p>
-        <p lang="en">Your clips are joined into one Full HD movie at 60 fps. Save it to Photos or share it right away.</p>
-        <ul class="points" lang="ja">
-          <li>一度に300本（10分）まで</li>
-          <li>撮影した日時の表示、音声、並び順を選べる</li>
-        </ul>
-        <ul class="points" lang="en">
-          <li>Up to 300 clips (10 minutes) at once</li>
-          <li>Choose the order, and whether to keep the sound and show the date and time</li>
-        </ul>
+        <p lang="ja">フルHD・60fps。300本（10分）まで。</p>
+        <p lang="en">Full HD, 60 fps. Up to 300 clips (10 minutes).</p>
       </div>
-      <img class="movie" src="../assets/camthread-movie.jpg" width="1280" height="720" loading="lazy" alt="2026.12.26 23:49 — CamThread">
+      <video class="movie" src="../assets/camthread-movie.mp4" poster="../assets/camthread-movie.jpg" width="960" height="540" muted loop playsinline preload="none"></video>
     </div>
   </section>
 
   <section class="show">
     <div class="wrap split flip">
       <div>
-        <div class="tag">THREADS <span class="pro">PRO</span></div>
+        <span class="pro">PRO</span>
         <h2 lang="ja">テーマごとに<br>分けられる</h2>
         <h2 lang="en">A thread for<br>every theme</h2>
-        <p lang="ja">「さんぽ」「おうち」のように、スレッドを分けてためられます。左右にスワイプして切り替えます。</p>
-        <p lang="en">Keep walks, home and trips apart, each in its own thread. Swipe left or right to switch.</p>
-        <ul class="points" lang="ja">
-          <li>スレッドごとに背景色を選べる（8色）</li>
-          <li>撮った動画は、あとから別のスレッドへ移せる</li>
-        </ul>
-        <ul class="points" lang="en">
-          <li>A background color for each thread, from eight colors</li>
-          <li>Move clips to another thread later</li>
-        </ul>
+        <p lang="ja">左右にスワイプで切り替え。</p>
+        <p lang="en">Swipe to switch.</p>
       </div>
       <div class="phone">
         <img src="../assets/camthread-walks-ja.jpg" width="660" height="1434" loading="lazy" lang="ja" alt="ミント色の背景の「さんぽ」スレッド">
@@ -364,23 +315,11 @@
   <section class="show">
     <div class="wrap split">
       <div>
-        <div class="tag">YOUR STYLE <span class="pro">PRO</span></div>
+        <span class="pro">PRO</span>
         <h2 lang="ja">色もアイコンも<br>好みのままに</h2>
         <h2 lang="en">Make it<br>your own</h2>
-        <p lang="ja">撮影も書き出しも無料で使えます。Pro にすると、スレッドの追加や見た目の変更ができます。</p>
-        <p lang="en">Recording and exporting are free. Pro adds more threads and lets you change the look.</p>
-        <ul class="points" lang="ja">
-          <li>書き出した動画に入る日時の色</li>
-          <li>アプリアイコン（8種類）</li>
-          <li>書き出した動画に入るアプリ名を外す</li>
-          <li>一度の購入でずっと使える。サブスクリプションではありません</li>
-        </ul>
-        <ul class="points" lang="en">
-          <li>The color of the date and time in your movies</li>
-          <li>App icons, in eight colors</li>
-          <li>Movies without the app name</li>
-          <li>Pay once and keep it. No subscription</li>
-        </ul>
+        <p lang="ja">背景、日時、アイコンの色を変更。アプリ名も消せます。</p>
+        <p lang="en">Change the background, date and icon colors, or hide the app name.</p>
       </div>
       <div class="phone">
         <img src="../assets/camthread-looks-ja.jpg" width="660" height="1434" loading="lazy" lang="ja" alt="日時の色とアプリアイコンを選ぶ画面">
@@ -398,7 +337,7 @@
         <dt>端末</dt><dd>iPhone</dd>
         <dt>言語</dt><dd>日本語、英語</dd>
         <dt>価格</dt><dd>無料（CamThread Pro は買い切り）</dd>
-        <dt>データ</dt><dd>アカウント不要、広告なし。動画は iPhone の中にだけ保存し、開発者には送りません</dd>
+        <dt>データ</dt><dd>アカウント不要、広告なし、データ収集なし</dd>
         <dt>サポート</dt><dd><a href="support/">使い方とお問い合わせ</a> · <a href="privacy/">プライバシーポリシー</a></dd>
       </dl>
       <dl class="spec" lang="en">
@@ -406,7 +345,7 @@
         <dt>Devices</dt><dd>iPhone</dd>
         <dt>Languages</dt><dd>English, Japanese</dd>
         <dt>Price</dt><dd>Free (CamThread Pro is a one-time purchase)</dd>
-        <dt>Data</dt><dd>No account, no ads. Your videos stay on your iPhone and are never sent to the developer</dd>
+        <dt>Data</dt><dd>No account, no ads, no data collection</dd>
         <dt>Support</dt><dd><a href="support/">Help and contact</a> · <a href="privacy/">Privacy Policy</a></dd>
       </dl>
     </div>
@@ -430,17 +369,18 @@
 
 <script src="doc.js"></script>
 <script>
-  // The demo's camera picture plays only while it is on screen, and stays still with Reduce Motion on.
+  // Videos play only while they are on screen, and stay still with Reduce Motion on.
   (function () {
-    var videos = document.querySelectorAll(".demo video"), still = matchMedia("(prefers-reduced-motion: reduce)");
-    var seen = false;
-    function update() {
-      videos.forEach(function (v) {
-        if (seen && !still.matches) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause();
+    var still = matchMedia("(prefers-reduced-motion: reduce)");
+    var watch = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && !still.matches) { var p = e.target.play(); if (p) p.catch(function () {}); }
+        else e.target.pause();
       });
-    }
-    new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; update(); }).observe(document.querySelector(".demo"));
-    still.addEventListener("change", update);
+    }, { threshold: 0.2 });
+    document.querySelectorAll("video").forEach(function (v) { watch.observe(v); });
+    var movie = document.querySelector(".movie");
+    movie.addEventListener("click", function () { if (movie.paused) movie.play(); else movie.pause(); });
   })();
 </script>
 </body>
