@@ -106,7 +106,8 @@
   .demo b { left: calc(30 * var(--u)); top: calc(26 * var(--u)); font-size: calc(21 * var(--u)); }
   .demo em { right: calc(15 * var(--u)); top: calc(15 * var(--u)); width: calc(51 * var(--u)); line-height: calc(51 * var(--u)); text-align: center; border-radius: 50%; background: rgba(0, 0, 0, .45); font-size: calc(16 * var(--u)); }
   .demo .card > i { right: calc(16 * var(--u)); bottom: calc(15 * var(--u)); font-size: calc(16 * var(--u)); font-weight: 500; }
-  .demo .next, .demo .now { opacity: 0; }
+  .demo .next, .demo .now, .demo .kept { opacity: 0; }
+  .demo .kept { position: absolute; inset: 0; }
   .demo .ring { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; }
   .demo .ring svg { width: calc(98 * var(--u)); fill: none; stroke: rgba(255, 255, 255, .25); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
   .demo .go { stroke: #fff; stroke-dasharray: 1 2; stroke-dashoffset: 1; transform: rotate(-90deg); transform-origin: center; }
@@ -125,6 +126,7 @@
     .demo .next { animation-name: d-next; }
     .demo .tags { animation-name: d-tags; }
     .demo .now { animation-name: d-now; }
+    .demo .kept { animation-name: d-kept; }
     .demo .pull { animation-name: d-pull; }
     .demo .pull .go { animation-name: d-pullgo; }
     .demo .pull .arrow, .demo .s1 { animation-name: d-before; }
@@ -151,6 +153,8 @@
     63%, 100% { transform: none; opacity: 1; }
   }
   @keyframes d-tags { 0%, 30% { opacity: 1; } 32%, 100% { opacity: 0; } }
+  /* The camera card turns into a still once its clip is recorded. */
+  @keyframes d-kept { 0%, 56% { opacity: 0; } 59%, 100% { opacity: 1; } }
   @keyframes d-now { 0%, 62% { opacity: 0; } 65%, 100% { opacity: 1; } }
   @keyframes d-pull {
     0%, 10.5% { opacity: 0; transform: scale(.7); }
@@ -332,7 +336,7 @@
               <div class="card" style="--n:3"><img src="../assets/camthread-clip-leaves.jpg" alt=""></div>
             </div>
             <div class="card next"><video src="../assets/camthread-next.mp4" poster="../assets/camthread-next.jpg" muted loop playsinline></video><b lang="ja">日々</b><b lang="en">Everyday</b><em>1×</em></div>
-            <div class="card take"><video src="../assets/camthread-live.mp4" poster="../assets/camthread-live.jpg" muted loop playsinline></video>
+            <div class="card take"><video src="../assets/camthread-live.mp4" poster="../assets/camthread-live.jpg" muted loop playsinline></video><img class="kept" src="../assets/camthread-live.jpg" alt="">
               <div class="tags"><b lang="ja">日々</b><b lang="en">Everyday</b><em>1×</em></div>
               <i class="now" lang="ja">今</i><i class="now" lang="en">now</i>
               <div class="ring pull"><svg viewBox="0 0 66 66"><circle cx="33" cy="33" r="30"/><circle class="go" cx="33" cy="33" r="30" pathLength="1"/><path class="arrow" d="M33 23v19m-8-8 8 8 8-8"/><circle class="dot" cx="33" cy="33" r="11"/></svg><span class="s1" lang="ja">引っ張って撮影</span><span class="s1" lang="en">Pull to record</span><span class="s2" lang="ja">離すと撮影</span><span class="s2" lang="en">Release to record</span></div>
