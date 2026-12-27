@@ -18,13 +18,13 @@
 <link rel="apple-touch-icon" href="../assets/camthread-icon.png">
 <style>
   :root {
-    --bg: #0c0c0e;
-    --panel: #161618;
-    --rule: #2a2a2e;
-    --text: #f4f4f6;
-    --body: #c9c9cf;
-    --muted: #8e8e95;
-    --accent: #ffd65c;
+    --bg: #fff;
+    --rule: #dcdcdc;
+    --text: #1f1b16;
+    --body: #444;
+    --muted: #6a6a6a;
+    /* The app's own colours. */
+    --butter: #ffd65c; --orange: #ff944a; --coral: #ff5c4d; --mint: #78dbb8; --sky: #8ac4ff; --pink: #ff9ecc;
     --mono: ui-monospace, "SF Mono", Menlo, monospace;
   }
   * { box-sizing: border-box; }
@@ -36,13 +36,14 @@
     font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Helvetica Neue", sans-serif;
   }
   html[data-lang="ja"] [lang="en"], html[data-lang="en"] [lang="ja"] { display: none !important; }
-  a { color: var(--accent); }
+  a { color: var(--text); }
   img { display: block; max-width: 100%; height: auto; }
+  main { overflow-x: clip; }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
 
   header.top {
     position: sticky; top: 0; z-index: 10;
-    background: rgba(12, 12, 14, 0.82);
+    background: rgba(255, 255, 255, 0.9);
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--rule);
   }
@@ -60,35 +61,42 @@
   .lang-toggle button { background: none; border: 0; color: var(--muted); padding: 7px 11px; cursor: pointer; font: inherit; }
   .lang-toggle button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
 
-  .hero { padding: 64px 0 0; position: relative; overflow: hidden; }
-  .hero::before {
-    content: ""; position: absolute; inset: -30% -10% auto; height: 720px; z-index: -1;
-    background: radial-gradient(closest-side, rgba(255, 214, 92, 0.18), transparent 70%);
-  }
+  .hero { padding: 64px 0 0; }
   .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
   .hero .icon { width: 104px; height: 104px; }
-  .hero h1 { font-size: clamp(42px, 7vw, 72px); line-height: 1.05; margin: 18px 0 18px; letter-spacing: -0.01em; }
-  .hero p.lead { font-size: clamp(17px, 2.2vw, 20px); color: #dedee3; margin: 0; }
+  .hero h1 { font-size: clamp(42px, 7vw, 72px); line-height: 1.05; margin: 18px 0 18px; letter-spacing: -0.03em; font-weight: 800; }
+  .hero p.lead { font-size: clamp(17px, 2.2vw, 20px); font-weight: 500; margin: 0; }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
   .btn {
     display: inline-flex; align-items: center; gap: 8px;
     padding: 13px 22px; border-radius: 999px; font-weight: 700; text-decoration: none;
-    border: 1px solid var(--rule); color: var(--text); background: var(--panel);
+    border: 2px solid var(--text); color: var(--text);
   }
-  .btn.store { border-color: var(--accent); color: var(--accent); background: rgba(255, 214, 92, 0.08); }
-  .movie { display: block; cursor: pointer; height: auto; border-radius: 14px; border: 1px solid var(--rule); width: 100%; }
-  .pro { display: inline-block; padding: 5px 9px; border-radius: 999px; background: var(--accent); color: var(--bg); font: 700 11px/1 var(--mono); letter-spacing: 0.06em; }
+  .btn.store { background: var(--coral); }
+  .movie { display: block; cursor: pointer; height: auto; border-radius: 14px; border: 5px solid var(--text); width: 100%; }
+  .pro { display: inline-block; padding: 5px 9px; border-radius: 999px; background: var(--text); color: var(--bg); font: 700 11px/1 var(--mono); letter-spacing: 0.06em; }
   .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
 
   .phone {
-    justify-self: center; width: 100%; max-width: 330px;
-    border-radius: 34px; border: 6px solid #232326; overflow: hidden;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+    position: relative; z-index: 0; justify-self: center; width: 100%; max-width: 330px;
+    --c: var(--coral); --d: var(--mint); --tilt: -4deg;
   }
+  .phone > img, .phone > .view { border: 5px solid var(--text); border-radius: 34px; background: #000; overflow: hidden; }
+  /* The icon's outlined cards, stacked behind the phone. */
+  .phone::before, .phone::after {
+    content: ""; position: absolute; z-index: -1; left: -17%; right: -17%; height: 34%;
+    border: 5px solid var(--text); border-radius: 28px; background: var(--c);
+  }
+  .phone::before { top: 12%; transform: rotate(var(--tilt)); }
+  .phone::after { bottom: 12%; background: var(--d); transform: rotate(calc(var(--tilt) * -1.2)); }
+  .phone.butter { --c: var(--butter); --d: var(--sky); --tilt: 5deg; }
+  .phone.mint { --c: var(--mint); --d: var(--pink); }
+  .phone.pink { --c: var(--pink); --d: var(--butter); --tilt: 4deg; }
+  .phone.sky { --c: var(--sky); --d: var(--orange); }
 
   /* Pull-to-record demo: one 9 s loop. Lengths are in the app screen's own 660×1434 grid (--u = 1 px of it). */
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .demo { background: #000; container-type: inline-size; }
+  .demo .view { container-type: inline-size; }
   .demo .screen { --u: calc(100cqw / 660); position: relative; aspect-ratio: 660 / 1434; overflow: hidden; font: 600 calc(18 * var(--u))/1 -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; color: #fff; }
   .demo .bar { position: absolute; inset: 0 0 auto; height: calc(90 * var(--u)); background: url(../assets/camthread-stream-ja.jpg) top / 100% auto no-repeat; z-index: 2; }
   .demo .stage, .demo .olds { position: absolute; inset: 0; }
@@ -193,6 +201,7 @@
     .show, .more { padding-top: 88px; }
   }
   @media (max-width: 640px) {
+    .phone { max-width: min(270px, 70vw); }
     .hero { padding-top: 40px; }
     .nav-apps { padding: 8px; } .nav-apps span { display: none !important; }
     dl.spec { grid-template-columns: 1fr; gap: 2px; }
@@ -244,10 +253,10 @@
         <p lang="ja">2秒で自動的に止まります。</p>
         <p lang="en">It stops after 2 seconds.</p>
       </div>
-      <div class="phone demo">
+      <div class="phone butter demo">
         <span class="sr" lang="ja">操作の動き：画面を下に引いて離すと、カメラが中央で2秒だけ録画し、撮れた動画がカメラのすぐ下に入る</span>
         <span class="sr" lang="en">How it works: pull the screen down and let go. The camera records for two seconds, then the new clip appears just below it</span>
-        <div class="screen" aria-hidden="true">
+        <div class="view"><div class="screen" aria-hidden="true">
           <div class="bar"></div>
           <div class="stage">
             <div class="olds">
@@ -264,7 +273,7 @@
             </div>
             <div class="finger"></div>
           </div>
-        </div>
+        </div></div>
       </div>
     </div>
   </section>
@@ -277,7 +286,7 @@
         <p lang="ja">最初を長押し、最後をタップ。</p>
         <p lang="en">Hold the first clip, tap the last.</p>
       </div>
-      <div class="phone">
+      <div class="phone mint">
         <img src="../assets/camthread-range-ja.jpg" width="660" height="1434" loading="lazy" lang="ja" alt="3本の動画を選び、下に「書き出し」ボタンが出ている画面">
         <img src="../assets/camthread-range-en.jpg" width="660" height="1434" loading="lazy" lang="en" alt="Three clips selected, with the Export button below">
       </div>
@@ -305,7 +314,7 @@
         <p lang="ja">左右にスワイプで切り替え。</p>
         <p lang="en">Swipe to switch.</p>
       </div>
-      <div class="phone">
+      <div class="phone pink">
         <img src="../assets/camthread-walks-ja.jpg" width="660" height="1434" loading="lazy" lang="ja" alt="ミント色の背景の「さんぽ」スレッド">
         <img src="../assets/camthread-walks-en.jpg" width="660" height="1434" loading="lazy" lang="en" alt="The Walks thread with a mint background">
       </div>
@@ -321,7 +330,7 @@
         <p lang="ja">背景、日時、アイコンの色を変更。アプリ名も消せます。</p>
         <p lang="en">Change the background, date and icon colors, or hide the app name.</p>
       </div>
-      <div class="phone">
+      <div class="phone sky">
         <img src="../assets/camthread-looks-ja.jpg" width="660" height="1434" loading="lazy" lang="ja" alt="日時の色とアプリアイコンを選ぶ画面">
         <img src="../assets/camthread-looks-en.jpg" width="660" height="1434" loading="lazy" lang="en" alt="Choosing the date color and app icon">
       </div>

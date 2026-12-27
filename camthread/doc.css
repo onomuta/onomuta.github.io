@@ -1,11 +1,11 @@
 /* Shared by the CamThread support and privacy pages. */
 :root {
-  --bg: #0b0b0c;
-  --panel: #151517;
-  --rule: #2a2a2e;
-  --text: #f2f2f2;
-  --body: #cfcfd4;
-  --muted: #8e8e95;
+  --bg: #fff;
+  --panel: #f3f3f3;
+  --rule: #dcdcdc;
+  --text: #1f1b16;
+  --body: #444;
+  --muted: #6a6a6a;
   --accent: #ffd65c;
   --mono: ui-monospace, "SF Mono", Menlo, monospace;
 }
@@ -18,12 +18,12 @@ body {
   font: 16px/1.8 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Helvetica Neue", sans-serif;
 }
 html[data-lang="ja"] [lang="en"], html[data-lang="en"] [lang="ja"] { display: none !important; }
-a { color: var(--accent); }
+a { color: var(--text); }
 .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
 
 header.top {
   position: sticky; top: 0; z-index: 10;
-  background: rgba(11, 11, 12, 0.85);
+  background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--rule);
 }
@@ -48,6 +48,7 @@ header.top .wrap { display: flex; align-items: center; gap: 12px; height: 56px; 
 .doc h3 { font-size: 17px; margin: 24px 0 4px; }
 .doc p, .doc li { color: var(--body); margin: 0 0 10px; }
 .doc ul, .doc ol { padding-left: 22px; margin: 0 0 10px; }
+.doc a { overflow-wrap: anywhere; }
 .doc li strong { color: var(--text); }
 .doc code { font: 14px var(--mono); background: var(--panel); padding: 2px 6px; border-radius: 4px; word-break: break-all; }
 .updated { color: var(--muted) !important; margin-bottom: 28px !important; }
