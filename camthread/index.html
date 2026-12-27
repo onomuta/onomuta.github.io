@@ -90,7 +90,6 @@
   .phone::before { top: 12%; transform: rotate(var(--tilt)); }
   .phone::after { bottom: 12%; background: var(--d); transform: rotate(calc(var(--tilt) * -1.2)); }
   .phone.butter { --c: var(--butter); --d: var(--sky); --tilt: 5deg; }
-  .phone.mint { --c: var(--mint); --d: var(--pink); }
   .phone.pink { --c: var(--pink); --d: var(--butter); --tilt: 4deg; }
   .phone.sky { --c: var(--sky); --d: var(--orange); }
 
@@ -176,6 +175,71 @@
     .demo .pull, .demo .finger, .demo .pull .dot, .demo .s2 { opacity: 1; }
     .demo .pull .go { stroke-dashoffset: 0; }
     .demo .pull .arrow, .demo .s1 { opacity: 0; }
+  }
+
+  /* Threads demo: one 12 s loop, Everyday → Walks → Home → Walks → Everyday. As in the app, the camera stays and the clips below slide. */
+  .demo .threads { background: #000; }
+  .demo .status { position: absolute; inset: 0 0 auto; height: calc(90 * var(--u)); background: #fff; -webkit-mask: url(../assets/camthread-bar.png) top / 100% auto no-repeat; mask: url(../assets/camthread-bar.png) top / 100% auto no-repeat; }
+  .demo .page { position: absolute; inset: 0; }
+  .demo .p2, .demo .p3 { transform: translateX(110%); }
+  .demo .threads b { display: flex; align-items: center; gap: calc(7 * var(--u)); }
+  .demo .threads u { width: calc(7 * var(--u)); height: calc(7 * var(--u)); border-radius: 50%; background: rgba(255, 255, 255, .4); }
+  .demo .threads u:first-of-type { margin-left: calc(6 * var(--u)); }
+  .demo .threads u.on { background: #fff; }
+  .demo .t2, .demo .t3 { opacity: 0; }
+  .demo .threads .finger { left: calc(282 * var(--u)); top: calc(780 * var(--u)); }
+  @media (prefers-reduced-motion: no-preference) {
+    .demo .threads, .demo .threads :is(.status, .page, b, .finger) { animation: 12s linear infinite; }
+    .demo .threads { animation-name: t-ground; }
+    .demo .threads .status { animation-name: t-status; }
+    .demo .threads .p1 { animation-name: t-p1; }
+    .demo .threads .p2 { animation-name: t-p2; }
+    .demo .threads .p3 { animation-name: t-p3; }
+    .demo .threads .t1 { animation-name: t-t1; }
+    .demo .threads .t2 { animation-name: t-t2; }
+    .demo .threads .t3 { animation-name: t-t3; }
+    .demo .threads .finger { animation-name: t-finger; }
+  }
+  @keyframes t-ground { 0%, 21.6%, 97.6%, 100% { background: #000; } 22.6%, 46.6%, 72.6%, 96.6% { background: #78dbb8; } 47.6%, 71.6% { background: #8ac4ff; } }
+  @keyframes t-status { 0%, 21.6%, 97.6%, 100% { background: #fff; } 22.6%, 96.6% { background: #000; } }
+  @keyframes t-p1 {
+    0%, 20.8% { transform: none; animation-timing-function: ease-in; }
+    22.1%, 97.1% { transform: translateX(-110%); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+    99.6%, 100% { transform: none; }
+  }
+  @keyframes t-p2 {
+    0%, 22.1% { transform: translateX(110%); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+    24.6%, 45.8% { transform: none; animation-timing-function: ease-in; }
+    47.1%, 72.1% { transform: translateX(-110%); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+    74.6%, 95.8% { transform: none; animation-timing-function: ease-in; }
+    97.1%, 100% { transform: translateX(110%); }
+  }
+  @keyframes t-p3 {
+    0%, 47.1% { transform: translateX(110%); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+    49.6%, 70.8% { transform: none; animation-timing-function: ease-in; }
+    72.1%, 100% { transform: translateX(110%); }
+  }
+  @keyframes t-t1 { 0%, 21.6%, 97.6%, 100% { opacity: 1; } 22.1%, 97.1% { opacity: 0; } }
+  @keyframes t-t2 { 0%, 22.1%, 47.1%, 72.1%, 97.1%, 100% { opacity: 0; } 22.6%, 46.6%, 72.6%, 96.6% { opacity: 1; } }
+  @keyframes t-t3 { 0%, 47.1%, 72.1%, 100% { opacity: 0; } 47.6%, 71.6% { opacity: 1; } }
+  @keyframes t-finger {
+    0%, 14% { opacity: 0; transform: translateX(calc(170 * var(--u))); }
+    16%, 17.5% { opacity: 1; transform: translateX(calc(170 * var(--u))); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+    21.5% { opacity: 1; transform: translateX(calc(-170 * var(--u))); }
+    23.5%, 24.9% { opacity: 0; transform: translateX(calc(-170 * var(--u))); }
+    25%, 39% { opacity: 0; transform: translateX(calc(170 * var(--u))); }
+    41%, 42.5% { opacity: 1; transform: translateX(calc(170 * var(--u))); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+    46.5% { opacity: 1; transform: translateX(calc(-170 * var(--u))); }
+    48.5%, 49.9% { opacity: 0; transform: translateX(calc(-170 * var(--u))); }
+    50%, 64% { opacity: 0; transform: translateX(calc(-170 * var(--u))); }
+    66%, 67.5% { opacity: 1; transform: translateX(calc(-170 * var(--u))); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+    71.5% { opacity: 1; transform: translateX(calc(170 * var(--u))); }
+    73.5%, 74.9% { opacity: 0; transform: translateX(calc(170 * var(--u))); }
+    75%, 89% { opacity: 0; transform: translateX(calc(-170 * var(--u))); }
+    91%, 92.5% { opacity: 1; transform: translateX(calc(-170 * var(--u))); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+    96.5% { opacity: 1; transform: translateX(calc(170 * var(--u))); }
+    98.5%, 99.9% { opacity: 0; transform: translateX(calc(170 * var(--u))); }
+    100% { opacity: 0; transform: translateX(calc(170 * var(--u))); }
   }
 
   .show { padding: 120px 0 0; }
@@ -281,32 +345,17 @@
   <section class="show">
     <div class="wrap split flip">
       <div>
-        <h2 lang="ja">ここから、<br>ここまで</h2>
-        <h2 lang="en">From here<br>to here</h2>
-        <p lang="ja">最初を長押し、最後をタップ。</p>
-        <p lang="en">Hold the first clip, tap the last.</p>
-      </div>
-      <div class="phone mint">
-        <img src="../assets/camthread-range-ja.jpg" width="660" height="1434" loading="lazy" lang="ja" alt="3本の動画を選び、下に「書き出し」ボタンが出ている画面">
-        <img src="../assets/camthread-range-en.jpg" width="660" height="1434" loading="lazy" lang="en" alt="Three clips selected, with the Export button below">
-      </div>
-    </div>
-  </section>
-
-  <section class="show">
-    <div class="wrap split">
-      <div>
         <h2 lang="ja">まとめて<br>1本の動画に</h2>
         <h2 lang="en">All in<br>one movie</h2>
-        <p lang="ja">フルHD・60fps。300本（10分）まで。</p>
-        <p lang="en">Full HD, 60 fps. Up to 300 clips (10 minutes).</p>
+        <p lang="ja">好きな範囲を選んで書き出せます。フルHD・60fps、<span style="white-space: nowrap">300本（10分）まで。</span></p>
+        <p lang="en">Pick any range and export it. Full HD, 60 fps, up to 300 clips (10 minutes).</p>
       </div>
       <video class="movie" src="../assets/camthread-movie.mp4" poster="../assets/camthread-movie.jpg" width="960" height="540" muted loop playsinline preload="none"></video>
     </div>
   </section>
 
   <section class="show">
-    <div class="wrap split flip">
+    <div class="wrap split">
       <div>
         <span class="pro">PRO</span>
         <h2 lang="ja">テーマごとに<br>分けられる</h2>
@@ -314,15 +363,35 @@
         <p lang="ja">左右にスワイプで切り替え。</p>
         <p lang="en">Swipe to switch.</p>
       </div>
-      <div class="phone pink">
-        <img src="../assets/camthread-walks-ja.jpg" width="660" height="1434" loading="lazy" lang="ja" alt="ミント色の背景の「さんぽ」スレッド">
-        <img src="../assets/camthread-walks-en.jpg" width="660" height="1434" loading="lazy" lang="en" alt="The Walks thread with a mint background">
+      <div class="phone pink demo">
+        <span class="sr" lang="ja">操作の動き：左右にスワイプすると、カメラの下の動画と背景の色が「日々」「さんぽ」「おうち」で入れ替わる</span>
+        <span class="sr" lang="en">How it works: swipe left or right, and the clips below the camera and the background color change between Everyday, Walks and Home</span>
+        <div class="view"><div class="screen threads" aria-hidden="true">
+            <div class="status"></div>
+            <div class="page p1">
+              <div class="card" style="--n:1"><img src="../assets/camthread-clip-face.jpg" alt="" loading="lazy"><i lang="ja">2 時間前</i><i lang="en">2 hours ago</i></div>
+              <div class="card" style="--n:2"><img src="../assets/camthread-clip-flower.jpg" alt="" loading="lazy"><i lang="ja">昨日</i><i lang="en">yesterday</i></div>
+              <div class="card" style="--n:3"><img src="../assets/camthread-clip-leaves.jpg" alt="" loading="lazy"></div>
+            </div>
+            <div class="page p2">
+              <div class="card" style="--n:1"><img src="../assets/camthread-clip-walk1.jpg" alt="" loading="lazy"><i lang="ja">5 時間前</i><i lang="en">5 hours ago</i></div>
+              <div class="card" style="--n:2"><img src="../assets/camthread-clip-walk2.jpg" alt="" loading="lazy"><i lang="ja">一昨日</i><i lang="en">2 days ago</i></div>
+              <div class="card" style="--n:3"><img src="../assets/camthread-clip-walk3.jpg" alt="" loading="lazy"></div>
+            </div>
+            <div class="page p3">
+              <div class="card" style="--n:1"><img src="../assets/camthread-clip-home1.jpg" alt="" loading="lazy"><i lang="ja">3 時間前</i><i lang="en">3 hours ago</i></div>
+              <div class="card" style="--n:2"><img src="../assets/camthread-clip-home2.jpg" alt="" loading="lazy"><i lang="ja">昨日</i><i lang="en">yesterday</i></div>
+              <div class="card" style="--n:3"><img src="../assets/camthread-clip-home3.jpg" alt="" loading="lazy"></div>
+            </div>
+            <div class="card cam"><video src="../assets/camthread-next.mp4" poster="../assets/camthread-next.jpg" muted loop playsinline></video><b class="t1"><span lang="ja">日々</span><span lang="en">Everyday</span><u class="on"></u><u></u><u></u></b><b class="t2"><span lang="ja">さんぽ</span><span lang="en">Walks</span><u></u><u class="on"></u><u></u></b><b class="t3"><span lang="ja">おうち</span><span lang="en">Home</span><u></u><u></u><u class="on"></u></b><em>1×</em></div>
+            <div class="finger"></div>
+        </div></div>
       </div>
     </div>
   </section>
 
   <section class="show">
-    <div class="wrap split">
+    <div class="wrap split flip">
       <div>
         <span class="pro">PRO</span>
         <h2 lang="ja">色もアイコンも<br>好みのままに</h2>
