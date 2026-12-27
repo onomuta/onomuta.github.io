@@ -182,10 +182,10 @@
   .demo .status { position: absolute; inset: 0 0 auto; height: calc(90 * var(--u)); background: #fff; -webkit-mask: url(../assets/camthread-bar.png) top / 100% auto no-repeat; mask: url(../assets/camthread-bar.png) top / 100% auto no-repeat; }
   .demo .page { position: absolute; inset: 0; }
   .demo .p2, .demo .p3 { transform: translateX(110%); }
-  .demo .threads b { display: flex; align-items: center; gap: calc(7 * var(--u)); }
-  .demo .threads u { width: calc(7 * var(--u)); height: calc(7 * var(--u)); border-radius: 50%; background: rgba(255, 255, 255, .4); }
-  .demo .threads u:first-of-type { margin-left: calc(6 * var(--u)); }
-  .demo .threads u.on { background: #fff; }
+  .demo :is(.threads, .top) b { display: flex; align-items: center; gap: calc(7 * var(--u)); }
+  .demo :is(.threads, .top) u { width: calc(7 * var(--u)); height: calc(7 * var(--u)); border-radius: 50%; background: rgba(255, 255, 255, .4); }
+  .demo :is(.threads, .top) u:first-of-type { margin-left: calc(6 * var(--u)); }
+  .demo :is(.threads, .top) u.on { background: #fff; }
   .demo .t2, .demo .t3 { opacity: 0; }
   .demo .threads .finger { left: calc(282 * var(--u)); top: calc(780 * var(--u)); }
   @media (prefers-reduced-motion: no-preference) {
@@ -302,9 +302,12 @@
           <a class="btn" href="support/" lang="en">Support</a>
         </div>
       </div>
-      <div class="phone">
-        <img src="../assets/camthread-stream-ja.jpg" width="660" height="1434" lang="ja" alt="いちばん上にカメラ、その下に撮った動画が並ぶ画面">
-        <img src="../assets/camthread-stream-en.jpg" width="660" height="1434" lang="en" alt="The camera on top with recorded clips stacked below">
+      <div class="phone demo">
+        <div class="view"><div class="screen top">
+          <img src="../assets/camthread-stream-ja.jpg" width="660" height="1434" lang="ja" alt="いちばん上にカメラ、その下に撮った動画が並ぶ画面">
+          <img src="../assets/camthread-stream-en.jpg" width="660" height="1434" lang="en" alt="The camera on top with recorded clips stacked below">
+          <div class="card" aria-hidden="true"><video src="../assets/camthread-live.mp4" poster="../assets/camthread-live.jpg" muted loop playsinline></video><b><span lang="ja">日々</span><span lang="en">Everyday</span><u class="on"></u><u></u><u></u></b><em>1×</em></div>
+        </div></div>
       </div>
     </div>
   </section>
